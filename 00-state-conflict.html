@@ -1,0 +1,292 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+  <head>
+    <!-- Wireframe, issue #141. Synthetic data only. See README.md in this folder. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="utf-8" />
+    <title>چیزهای ماندگار – روندها</title>
+
+    <style>
+      body {
+        margin: 0;
+      }
+      a {
+        color: #1e4f8a;
+      }
+      a:hover {
+        color: #1d1b18;
+      }
+      :focus-visible {
+        outline: 2px solid #1e4f8a;
+        outline-offset: 2px;
+      }
+      .t {
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: clip;
+        font-variant-numeric: tabular-nums;
+      }
+      .t th,
+      .t td {
+        text-align: start;
+        vertical-align: middle;
+        padding: 8px 12px;
+        font-size: 15px;
+        line-height: 24px;
+        font-weight: 400;
+        border-bottom: 1px solid #d9d5cb;
+      }
+      .t thead th {
+        font-size: 13px;
+        line-height: 20px;
+        color: #5c574f;
+        background: #f1efe9;
+        font-weight: 600;
+      }
+      .t tbody th {
+        font-weight: 600;
+      }
+      .t tbody tr:last-child > * {
+        border-bottom: 0;
+      }
+
+      /* Targets: at least 40 px, 32 px in dense tables (design system). Links inside sentences are exempt. */
+      :where(
+        a[href]:not(:where(p, li, blockquote, dd, .reading) a),
+        button,
+        summary
+      ) {
+        min-height: 40px;
+        box-sizing: border-box;
+      }
+      :where(a[href]:not(:where(p, li, blockquote, dd, .reading) a), summary) {
+        display: inline-flex;
+        align-items: center;
+      }
+      :where(label:has(input[type="checkbox"], input[type="radio"])) {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+      }
+      :where(td, th) :where(a[href], button, label:has(input)) {
+        min-height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="dc-root">
+      <div class="sc-host" data-sc-name="StateConflict">
+        <div
+          dir="rtl"
+          lang="fa"
+          style="
+            min-height: 320px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            background: rgb(251, 250, 247);
+            color: rgb(29, 27, 24);
+            font-family: Vazirmatn, system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 24px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 16px;
+              padding: 24px 32px;
+            "
+          >
+            <h2
+              style="
+                margin: 0px;
+                font-size: 18px;
+                line-height: 28px;
+                font-weight: 600;
+              "
+            >
+              پویا آرین این گزاره را زودتر تغییر داد
+            </h2>
+            <p style="margin: 0px; font-size: 15px; line-height: 24px">
+              نوشته‌ی شما نگه داشته شده است. کدام بماند؟
+            </p>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(
+                  auto-fit,
+                  minmax(min(260px, 100%), 1fr)
+                );
+                gap: 16px;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 12px;
+                  background: rgb(255, 255, 255);
+                  border: 1px solid rgb(217, 213, 203);
+                  border-radius: 10px;
+                  padding: 16px;
+                  min-width: 0px;
+                  box-sizing: border-box;
+                "
+              >
+                <p
+                  style="
+                    margin: 0px;
+                    font-size: 13px;
+                    line-height: 20px;
+                    color: rgb(92, 87, 79);
+                  "
+                >
+                  نوشته‌ی شما
+                </p>
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  در میان جوانان شهرنشین، «هر هفته مدل تازه» جای خود را به لباس
+                  ماندگار می‌دهد.
+                </p>
+                <div
+                  style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: 12px;
+                  "
+                >
+                  <button
+                    style="
+                      background: rgb(30, 79, 138);
+                      color: rgb(255, 255, 255);
+                      border: 1px solid rgb(30, 79, 138);
+                      display: inline-flex;
+                      align-items: center;
+                      justify-content: center;
+                      gap: 8px;
+                      min-height: 40px;
+                      box-sizing: border-box;
+                      padding: 8px 16px;
+                      border-radius: 6px;
+                      font-family: inherit;
+                      font-size: 15px;
+                      line-height: 24px;
+                      font-weight: 600;
+                      text-decoration: none;
+                      white-space: nowrap;
+                    "
+                    type="button"
+                  >
+                    <span>نوشته‌ی من بماند</span>
+                  </button>
+                </div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 12px;
+                  background: rgb(255, 255, 255);
+                  border: 1px solid rgb(217, 213, 203);
+                  border-radius: 10px;
+                  padding: 16px;
+                  min-width: 0px;
+                  box-sizing: border-box;
+                "
+              >
+                <p
+                  style="
+                    margin: 0px;
+                    font-size: 13px;
+                    line-height: 20px;
+                    color: rgb(92, 87, 79);
+                  "
+                >
+                  پویا آرین، ۲ دقیقه پیش
+                </p>
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  در میان دانشجویان، خرید هفتگی جای خود را به لباس ماندگار
+                  می‌دهد.
+                </p>
+                <div
+                  style="
+                    display: flex;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    gap: 12px;
+                  "
+                >
+                  <button
+                    style="
+                      background: rgb(255, 255, 255);
+                      color: rgb(29, 27, 24);
+                      border: 1px solid rgb(138, 132, 120);
+                      display: inline-flex;
+                      align-items: center;
+                      justify-content: center;
+                      gap: 8px;
+                      min-height: 40px;
+                      box-sizing: border-box;
+                      padding: 8px 16px;
+                      border-radius: 6px;
+                      font-family: inherit;
+                      font-size: 15px;
+                      line-height: 24px;
+                      font-weight: 400;
+                      text-decoration: none;
+                      white-space: nowrap;
+                    "
+                    type="button"
+                  >
+                    <span>نوشته‌ی پویا بماند</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 12px;
+              "
+            >
+              <button
+                style="
+                  background: none;
+                  color: rgb(30, 79, 138);
+                  border: 1px solid transparent;
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 16px;
+                  border-radius: 6px;
+                  font-family: inherit;
+                  font-size: 15px;
+                  line-height: 24px;
+                  font-weight: 400;
+                  text-decoration: none;
+                  white-space: nowrap;
+                "
+                type="button"
+              >
+                <span>ویرایش و ترکیب هر دو</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="proto/flows.js"></script>
+    <script src="proto/proto.js"></script>
+  </body>
+</html>

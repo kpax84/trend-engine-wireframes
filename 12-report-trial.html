@@ -1,0 +1,1588 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+  <head>
+    <!-- Wireframe, issue #141. Synthetic data only. Screen 12: the reader's view of a corrected version, every part in order. See README.md in this folder. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>آزمایشی، استودیوی نمونه، آذر ۱۴۰۵ – گزارش‌ها</title>
+    <style>
+      :root {
+        --surface: #fbfaf7;
+        --raised: #ffffff;
+        --sunken: #f1efe9;
+        --text: #1d1b18;
+        --muted: #5c574f;
+        --line: #d9d5cb;
+        --control: #8a8478;
+        --accent: #1e4f8a;
+        --on-accent: #ffffff;
+        --accent-soft: #e3ecf6;
+        --fall: #9c3428;
+        --warn: #7a5200;
+        --warn-soft: #fbf0d6;
+        --gap: #e6e2d8;
+      }
+      body {
+        margin: 0;
+      }
+      a {
+        color: var(--accent);
+      }
+      a:hover {
+        color: var(--text);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 36px;
+        font-weight: 700;
+      }
+      h2 {
+        margin: 0;
+        font-size: 18px;
+        line-height: 28px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0;
+      }
+      .small {
+        font-size: 13px;
+        line-height: 20px;
+        color: var(--muted);
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+        gap: 16px;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background: var(--raised);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+      .dialog {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-width: 560px;
+        background: var(--raised);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 24px;
+        box-sizing: border-box;
+        box-shadow: rgba(29, 27, 24, 0.16) 0 8px 32px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 40px;
+        box-sizing: border-box;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 15px;
+        line-height: 24px;
+        font-weight: 400;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        background: var(--raised);
+        color: var(--text);
+        border: 1px solid var(--control);
+        position: relative;
+      }
+      .btn-main {
+        background: var(--accent);
+        color: var(--on-accent);
+        border-color: var(--accent);
+        font-weight: 600;
+      }
+      .btn-main:hover {
+        color: var(--on-accent);
+      }
+      .btn-quiet {
+        background: none;
+        color: var(--accent);
+        border-color: transparent;
+      }
+      .btn-dense {
+        min-height: 32px;
+        padding: 4px 12px;
+      }
+      .btn[aria-disabled="true"] {
+        color: var(--muted);
+        cursor: default;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        border-radius: 6px;
+        padding: 1px 8px;
+        font-size: 13px;
+        line-height: 20px;
+        white-space: nowrap;
+      }
+      .chip {
+        display: inline-block;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        border-radius: 6px;
+        padding: 1px 8px;
+        font-size: 13px;
+        line-height: 20px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .bar {
+        height: 8px;
+        background: var(--gap);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .bar > span {
+        display: block;
+        height: 8px;
+        background: var(--text);
+      }
+      .figure {
+        font-size: 24px;
+        line-height: 36px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+      }
+      .field > label,
+      legend {
+        font-size: 15px;
+        line-height: 24px;
+        font-weight: 600;
+        padding: 0;
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+      }
+      .input {
+        width: 100%;
+        box-sizing: border-box;
+        font-family: inherit;
+        font-size: 15px;
+        line-height: 24px;
+        color: var(--text);
+        background: var(--raised);
+        border: 1px solid var(--control);
+        border-radius: 6px;
+        padding: 8px 12px;
+        min-height: 40px;
+      }
+      .words {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .words li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding-block: 4px;
+        padding-inline: 12px 4px;
+        border-bottom: 1px solid var(--line);
+        min-height: 40px;
+      }
+      .words li:last-child {
+        border-bottom: 0;
+      }
+      .words .grow {
+        flex: 1 1 120px;
+      }
+      .removed {
+        color: var(--muted);
+      }
+      .notice {
+        background: var(--warn-soft);
+        border: 1px solid var(--warn);
+        border-radius: 10px;
+        padding: 12px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+      }
+      .notice strong {
+        color: var(--warn);
+        font-weight: 600;
+      }
+      .error-notice {
+        background: var(--raised);
+        border: 1px solid var(--fall);
+        border-radius: 10px;
+        padding: 12px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 16px;
+      }
+      .error-notice strong,
+      .failed {
+        color: var(--fall);
+        font-weight: 600;
+      }
+      .listbox {
+        list-style: none;
+        margin: 4px 0 0;
+        padding: 4px;
+        border: 1px solid var(--control);
+        border-radius: 6px;
+        background: var(--raised);
+      }
+      .listbox li {
+        display: flex;
+        flex-direction: column;
+        padding: 8px 12px;
+        border-radius: 6px;
+        min-height: 40px;
+        box-sizing: border-box;
+      }
+      .listbox li[aria-selected="true"] {
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .listbox li .small {
+        font-weight: 400;
+      }
+      .t {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: clip;
+        font-variant-numeric: tabular-nums;
+        background: var(--raised);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .t th,
+      .t td {
+        text-align: start;
+        vertical-align: middle;
+        padding: 8px 12px;
+        font-size: 15px;
+        line-height: 24px;
+        font-weight: 400;
+        border-bottom: 1px solid var(--line);
+      }
+      .t thead th {
+        font-size: 13px;
+        line-height: 20px;
+        color: var(--muted);
+        background: var(--sunken);
+        font-weight: 600;
+      }
+      .t tbody th {
+        font-weight: 600;
+      }
+      .t tbody tr:last-child > * {
+        border-bottom: 0;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .info {
+        background: var(--accent-soft);
+        border: 1px solid var(--accent);
+        border-radius: 10px;
+        padding: 12px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 16px;
+      }
+      .info strong {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .report {
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+        max-width: 1040px;
+      }
+      .report section {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .reading {
+        font-size: 18px;
+        line-height: 32px;
+        max-width: 68ch;
+      }
+      .reading p + p {
+        margin-top: 16px;
+      }
+      .display {
+        margin: 0;
+        font-size: 32px;
+        line-height: 44px;
+        font-weight: 700;
+      }
+      .kicker {
+        font-size: 13px;
+        line-height: 20px;
+        color: var(--muted);
+      }
+      .with-aside {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        align-items: flex-start;
+      }
+      .with-aside > .reading {
+        flex: 1 1 420px;
+        min-width: 0;
+      }
+      .aside {
+        flex: 0 1 320px;
+        min-width: 0;
+      }
+      .s {
+        border-radius: 6px;
+      }
+      .s-on {
+        background: var(--accent-soft);
+        box-shadow: 0 0 0 2px var(--accent-soft);
+      }
+      .ref {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        min-height: 40px;
+        margin-block: -4px;
+        padding: 0 4px;
+        box-sizing: border-box;
+        border-radius: 6px;
+        font-size: 15px;
+        line-height: 24px;
+        color: var(--accent);
+        background: none;
+        border: 1px solid transparent;
+        font-family: inherit;
+        cursor: pointer;
+        vertical-align: baseline;
+      }
+      .ref[aria-expanded="true"] {
+        border-color: var(--accent);
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        font-size: 15px;
+        line-height: 24px;
+      }
+      .meta dt {
+        color: var(--muted);
+      }
+      .meta div {
+        display: flex;
+        gap: 8px;
+      }
+      .meta dd {
+        margin: 0;
+        font-weight: 600;
+      }
+      .meter {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-variant-numeric: tabular-nums;
+      }
+      .meter .bar {
+        width: 96px;
+      }
+      .meter .bar > span {
+        background: var(--accent);
+      }
+      .marks {
+        letter-spacing: 0;
+        color: var(--accent);
+      }
+      .level {
+        display: inline-block;
+        border: 1px solid var(--control);
+        border-radius: 6px;
+        padding: 1px 8px;
+        font-size: 13px;
+        line-height: 20px;
+        white-space: nowrap;
+      }
+      .mark-observed {
+        display: inline-block;
+        border: 1px solid var(--text);
+        border-radius: 6px;
+        padding: 1px 8px;
+        font-size: 13px;
+        line-height: 20px;
+      }
+      .mark-proposed {
+        display: inline-block;
+        border: 1px dashed var(--text);
+        border-radius: 6px;
+        padding: 1px 8px;
+        font-size: 13px;
+        line-height: 20px;
+      }
+      .summary-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .summary-list li {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .summary-list li:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+      .label {
+        font-weight: 600;
+      }
+      .domains {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .domains li {
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 4px 12px;
+        font-size: 15px;
+        line-height: 24px;
+      }
+      .domains li.first {
+        border-color: var(--accent);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .domains li.none {
+        color: var(--muted);
+        border-style: dashed;
+      }
+      .attrs {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 18px;
+        line-height: 32px;
+      }
+      .attrs li {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .ev {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .ev li {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .ev blockquote {
+        margin: 0;
+        font-size: 15px;
+        line-height: 24px;
+      }
+      .feedback {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      .btn[aria-pressed="true"] {
+        background: var(--accent-soft);
+        border-color: var(--accent);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .sources {
+        margin: 0;
+        list-style-type: persian;
+        padding-inline-start: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 15px;
+        line-height: 24px;
+      }
+      .trial {
+        display: inline-block;
+        border: 1px solid var(--warn);
+        color: var(--warn);
+        background: var(--warn-soft);
+        border-radius: 6px;
+        padding: 1px 8px;
+        font-size: 13px;
+        line-height: 20px;
+      }
+      figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      figcaption {
+        font-size: 15px;
+        line-height: 24px;
+        font-weight: 600;
+      }
+      details summary {
+        cursor: pointer;
+        color: var(--accent);
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+      }
+
+      /* Targets: at least 40 px, 32 px in dense tables (design system). Links inside sentences are exempt. */
+      :where(
+        a[href]:not(:where(p, li, blockquote, dd, .reading) a),
+        button,
+        summary
+      ) {
+        min-height: 40px;
+        box-sizing: border-box;
+      }
+      :where(a[href]:not(:where(p, li, blockquote, dd, .reading) a), summary) {
+        display: inline-flex;
+        align-items: center;
+      }
+      :where(label:has(input[type="checkbox"], input[type="radio"])) {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+      }
+      :where(td, th) :where(a[href], button, label:has(input)) {
+        min-height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="dc-root">
+      <div class="sc-host">
+        <div
+          dir="rtl"
+          lang="fa"
+          style="
+            min-height: 760px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            background: rgb(251, 250, 247);
+            color: rgb(29, 27, 24);
+            font-family: Vazirmatn, system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 24px;
+          "
+        >
+          <header
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              gap: 4px 12px;
+              padding: 8px 24px;
+              border-bottom: 1px solid rgb(217, 213, 203);
+              background: rgb(255, 255, 255);
+            "
+          >
+            <span
+              style="
+                display: inline-flex;
+                align-items: center;
+                margin-inline-end: 12px;
+                padding-block: 4px;
+              "
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="114"
+                height="28"
+                focusable="false"
+                viewBox="0 0 261.64 64"
+                role="img"
+                aria-label="ترند انجین"
+              >
+                <path
+                  fill="#1D1B18"
+                  d="M16.08 23.39 12.1 27.4 16.08 31.38 20.09 27.4ZM16.35 48.75Q13.01 48.75 11.1 47.62Q9.19 46.49 8.39 44.6Q7.58 42.71 7.58 40.43Q7.58 38.4 8.14 36.08Q8.69 33.76 9.5 31.39L4.27 29.37Q3.19 32.19 2.6 35.06Q2.02 37.93 2.02 40.62Q2.02 44.65 3.53 47.88Q5.03 51.1 8.21 52.98Q11.38 54.87 16.35 54.87Q20.79 54.87 23.89 53.3Q26.99 51.73 28.75 48.86Q30.51 45.99 30.9 42.12Q31.56 42.62 32.34 42.81Q33.11 43 34.21 43H35.03V36.8H34.12Q32.52 36.8 31.67 35.92Q30.83 35.04 30.41 33.78L28.58 28.21L22.85 30.38Q23.78 32.65 24.56 35.3Q25.35 37.94 25.35 40.49Q25.35 42.8 24.52 44.67Q23.7 46.54 21.74 47.64Q19.79 48.75 16.35 48.75ZM34.11 36.8V43H37.59V36.8ZM44.07 46.09 40.27 49.88 44.07 53.71 47.88 49.88ZM36.28 46.09 32.51 49.88 36.28 53.71 40.12 49.88ZM43.59 27.56Q43.7 28.74 43.77 29.98Q43.83 31.21 43.83 32.51Q43.83 34.9 42.82 35.85Q41.8 36.8 39.18 36.8H36.97V43H39.18Q41.37 43 43.32 42.19Q45.27 41.39 46.63 39.91Q47.33 40.83 48.28 41.53Q49.23 42.22 50.47 42.61Q51.72 43 53.28 43H53.82V36.8H53.33Q52.04 36.8 51.21 36.43Q50.38 36.06 49.95 35.28Q49.52 34.49 49.44 33.28L49 26.91ZM68.7 45.87 64.71 49.88 68.7 53.86 72.7 49.88ZM83.77 28.22Q81.9 28.18 79.84 27.57Q77.77 26.96 75.69 26.06Q73.6 25.17 71.63 24.28Q69.66 23.39 67.98 22.8Q66.29 22.21 65.03 22.21Q62.02 22.21 59.78 23.92Q57.53 25.64 55.93 28.26L55.03 29.72L59.88 32.09L60.99 30.7Q61.68 29.8 62.7 29.01Q63.72 28.22 65 28.22Q65.42 28.22 66.26 28.48Q67.09 28.75 68.28 29.21Q69.47 29.66 70.96 30.25Q72.45 30.84 74.19 31.48Q71.53 32.76 69.34 33.75Q67.14 34.75 65.16 35.42Q63.17 36.1 61.14 36.45Q59.12 36.8 56.79 36.8H52.87V43H56.72Q59.96 43 62.91 42.3Q65.86 41.6 68.7 40.38Q71.54 39.16 74.42 37.62Q74.99 39.67 76.3 40.85Q77.6 42.03 79.69 42.52Q81.77 43 84.65 43H86.01V36.8H84.74Q83.23 36.8 81.94 36.7Q80.64 36.59 79.78 36.29Q78.91 35.99 78.67 35.41Q79.79 34.91 81.15 34.45Q82.52 33.98 83.77 33.86ZM88.77 43Q92.08 43 93.99 41.62Q95.9 40.23 96.71 37.85Q97.52 35.46 97.52 32.44Q97.52 30.56 97.27 28.5Q97.01 26.44 96.57 24.33L90.92 25.78Q91.3 27.56 91.66 29.39Q92.01 31.22 92.01 32.77Q92.01 34.53 91.32 35.66Q90.64 36.8 88.78 36.8H85.08V43ZM91.51 13.46 87.52 17.46 91.51 21.45 95.51 17.46ZM108.49 10.75H102.72V42.98H108.49ZM138.78 33.33Q138.78 34.66 137.73 35.43Q136.67 36.2 135 36.53Q133.32 36.86 131.4 36.86Q130.07 36.86 128.54 36.68Q127.02 36.5 125.59 36.16V42.35Q127.01 42.69 128.41 42.83Q129.8 42.98 131.75 42.98Q134.08 42.98 135.93 42.57Q137.78 42.16 139.24 41.36Q140.69 40.56 141.84 39.41Q142.65 40.49 143.57 41.3Q144.5 42.11 145.73 42.55Q146.97 43 148.73 43H149.7V36.8H148.73Q147.64 36.8 146.93 36.05Q146.21 35.31 145.62 33.97Q145.02 32.63 144.26 30.87L138.61 17.8L133.5 20.28L137.96 30.21Q138.25 30.87 138.51 31.81Q138.78 32.75 138.78 33.33ZM152.46 43Q155.77 43 157.69 41.62Q159.6 40.23 160.4 37.85Q161.21 35.46 161.21 32.44Q161.21 30.56 160.96 28.5Q160.7 26.44 160.26 24.33L154.61 25.78Q154.99 27.56 155.35 29.39Q155.7 31.22 155.7 32.77Q155.7 34.53 155.02 35.66Q154.33 36.8 152.48 36.8H148.78V43ZM155.2 13.46 151.21 17.46 155.2 21.45 159.2 17.46ZM178.51 43H179.15V36.8H178.25Q176.71 36.8 175.88 35.83Q175.06 34.87 174.64 33.29L173.32 28.14L167.58 30.03Q168.34 32.28 168.96 34.81Q169.57 37.35 169.57 39.42Q169.57 42.49 168.33 44.54Q167.08 46.59 164.69 47.86Q162.3 49.12 158.89 49.87L161 55.55Q165.08 54.76 167.98 52.9Q170.87 51.04 172.6 48.29Q174.32 45.53 174.87 42.1Q175.5 42.49 176.44 42.75Q177.38 43 178.51 43ZM178.22 36.8V43H179.86V36.8ZM188.44 13.67 184.64 17.46 188.44 21.29 192.25 17.46ZM180.65 13.67 176.88 17.46 180.65 21.29 184.49 17.46ZM182.92 43Q186.24 43 188.15 41.62Q190.06 40.23 190.87 37.85Q191.67 35.46 191.67 32.44Q191.67 30.56 191.42 28.5Q191.17 26.44 190.73 24.33L185.07 25.78Q185.45 27.56 185.81 29.39Q186.17 31.22 186.17 32.77Q186.17 34.53 185.48 35.66Q184.79 36.8 182.94 36.8H179.24V43Z"
+                />
+                <g transform="translate(200.64 -1.2) scale(0.64)">
+                  <path
+                    fill="#1E4F8A"
+                    fill-rule="evenodd"
+                    d="M15.55 48.56C14.46 50.45 13.51 52.43 12.79 54.49C12.12 56.41 11.63 58.41 11.34 60.42C11.05 62.44 10.95 64.49 11.05 66.53C11.15 68.56 11.44 70.6 11.92 72.58C12.41 74.56 13.08 76.5 13.93 78.35C14.78 80.2 15.82 81.98 17 83.64C18.22 85.33 19.61 86.91 21.13 88.34C22.61 89.73 24.24 90.99 25.97 92.07C27.69 93.16 29.53 94.08 31.43 94.82C33.33 95.56 35.31 96.12 37.31 96.48C39.32 96.84 41.36 97.01 43.4 96.99C45.44 96.96 47.48 96.74 49.48 96.32C51.47 95.91 53.44 95.31 55.32 94.52C57.24 93.72 59.1 92.72 60.83 91.56C62.52 90.42 64.11 89.12 65.55 87.68C67 86.25 68.31 84.66 69.46 82.98C70.6 81.29 71.59 79.49 72.39 77.62C73.2 75.75 73.82 73.79 74.26 71.8C74.69 69.81 74.93 67.76 74.98 65.73C75.03 63.69 74.88 61.64 74.53 59.63C74.18 57.57 73.63 55.54 72.89 53.6C72.06 51.43 70.96 49.35 70.26 47.14C69.65 45.24 69.24 43.28 69.02 41.3C68.81 39.32 68.79 37.31 68.97 35.33C69.19 32.92 69.57 30.52 70.08 28.16C70.51 26.16 71.14 24.2 71.95 22.34C72.75 20.52 73.74 18.77 74.89 17.14C75.59 16.14 76.3 15.09 77.3 14.37C77.86 13.97 78.53 13.67 79.21 13.56C80 13.44 80.82 13.52 81.6 13.7C82.51 13.9 83.41 14.28 84.18 14.82C84.91 15.33 85.55 16 86.01 16.76C86.45 17.48 86.75 18.3 86.88 19.13C87.01 19.97 86.97 20.84 86.78 21.66C86.58 22.53 86.19 23.37 85.67 24.09C85.17 24.77 84.52 25.36 83.8 25.8C83.08 26.23 82.26 26.53 81.42 26.65C80.78 26.74 80.1 26.74 79.47 26.58C79.03 26.46 78.59 26.27 78.24 25.98C77.92 25.7 77.67 25.28 77.61 24.86C77.54 24.42 77.67 23.96 77.85 23.55C78.2 22.8 78.85 22.17 79 21.35C79.08 20.94 78.99 20.46 78.75 20.12C78.54 19.81 78.18 19.58 77.81 19.5C77.39 19.42 76.92 19.53 76.56 19.75C76.12 20.01 75.77 20.4 75.44 20.79C74.9 21.44 74.43 22.17 74.12 22.96C73.83 23.69 73.69 24.51 73.73 25.3C73.77 26.05 73.98 26.8 74.32 27.46C74.68 28.17 75.2 28.81 75.81 29.32C76.53 29.93 77.39 30.38 78.29 30.67C79.32 31 80.42 31.14 81.5 31.1C82.73 31.06 83.96 30.8 85.1 30.36C86.24 29.91 87.32 29.26 88.26 28.47C89.23 27.65 90.07 26.64 90.72 25.55C91.37 24.45 91.84 23.23 92.11 21.99C92.38 20.74 92.44 19.44 92.31 18.17C92.17 16.86 91.8 15.55 91.25 14.36C90.71 13.2 89.98 12.12 89.11 11.19C88.17 10.19 87.06 9.33 85.86 8.68C84.62 8 83.26 7.51 81.87 7.23C79.96 6.85 78 6.84 76.05 6.82C74.02 6.81 71.97 7.04 69.98 7.45C67.84 7.89 65.74 8.54 63.7 9.31C61.44 10.17 59.24 11.2 57.11 12.34C54.68 13.64 52.35 15.11 50 16.55C47.42 18.15 44.8 19.69 42.22 21.3C39.93 22.74 37.67 24.23 35.49 25.83C33.43 27.35 31.43 28.97 29.54 30.7C27.68 32.39 25.92 34.2 24.27 36.09C22.61 37.98 21.06 39.98 19.63 42.04C18.17 44.15 16.83 46.34 15.55 48.56ZM18.32 67.34C18.46 68.82 18.74 70.3 19.14 71.73C19.54 73.17 20.08 74.57 20.74 75.91C21.39 77.25 22.17 78.53 23.06 79.73C23.94 80.93 24.94 82.05 26.03 83.07C27.12 84.09 28.3 85.02 29.55 85.83C30.8 86.64 32.13 87.33 33.51 87.9C34.89 88.47 36.32 88.92 37.78 89.24C39.24 89.55 40.73 89.73 42.22 89.78C43.68 89.83 45.15 89.74 46.6 89.53C48.07 89.31 49.53 88.96 50.95 88.48C52.36 88.01 53.73 87.4 55.03 86.68C56.34 85.95 57.58 85.11 58.73 84.16C59.88 83.22 60.95 82.16 61.92 81.02C62.88 79.89 63.74 78.66 64.49 77.37C65.23 76.07 65.86 74.71 66.36 73.3C66.86 71.9 67.23 70.45 67.47 68.97C67.71 67.5 67.82 66 67.79 64.51C67.76 63.05 67.6 61.59 67.31 60.15C67.02 58.69 66.6 57.25 66.05 55.86C65.42 54.27 64.62 52.74 64.02 51.14C63.44 49.59 62.96 48 62.58 46.38C62.21 44.77 61.95 43.12 61.8 41.47C61.65 39.85 61.6 38.21 61.67 36.58C61.73 34.87 61.94 33.17 62.2 31.47C62.48 29.64 62.76 27.81 63.17 26.01C63.54 24.42 64.02 22.85 64.59 21.33C65 20.24 65.56 19.22 65.93 18.12C66.03 17.83 66.07 17.49 65.94 17.21C65.83 16.97 65.59 16.76 65.33 16.7C65.06 16.62 64.75 16.69 64.49 16.78C63.55 17.1 62.67 17.58 61.78 18.02C60.15 18.85 58.57 19.75 57.01 20.7C55.26 21.76 53.52 22.85 51.78 23.91C50.03 24.98 48.27 26.02 46.53 27.1C44.91 28.1 43.31 29.14 41.74 30.22C40.21 31.27 38.72 32.38 37.28 33.54C35.88 34.66 34.53 35.85 33.24 37.1C31.96 38.33 30.74 39.61 29.58 40.94C28.41 42.3 27.29 43.71 26.24 45.17C25.17 46.64 24.16 48.17 23.22 49.73C22.3 51.24 21.37 52.75 20.61 54.35C19.97 55.7 19.45 57.11 19.06 58.55C18.67 59.98 18.42 61.46 18.29 62.95C18.17 64.41 18.18 65.88 18.32 67.34Z"
+                  />
+                  <path
+                    fill="#A5382A"
+                    d="M43 55.9L46.69 59.59L51.91 59.59L51.91 64.81L55.6 68.5L51.91 72.19L51.91 77.41L46.69 77.41L43 81.1L39.31 77.41L34.09 77.41L34.09 72.19L30.4 68.5L34.09 64.81L34.09 59.59L39.31 59.59ZM47.76 37.92L52.36 42.52L47.76 47.12L43.16 42.52ZM53.97 29.12L56.87 32.02L53.97 34.92L51.07 32.02Z"
+                  />
+                </g></svg></span
+            ><button
+              style="
+                background: none;
+                border: 1px solid rgb(138, 132, 120);
+                color: rgb(29, 27, 24);
+                font-family: inherit;
+                font-size: 15px;
+                line-height: 24px;
+                min-height: 40px;
+                padding: 8px 8px;
+                border-radius: 6px;
+                white-space: nowrap;
+              "
+              type="button"
+            >
+              فضای کاری: استودیوی نمونه ▾</button
+            ><span style="flex: 1 1 0%"></span
+            ><button
+              style="
+                background: none;
+                border: 1px solid transparent;
+                color: rgb(29, 27, 24);
+                font-family: inherit;
+                font-size: 15px;
+                line-height: 24px;
+                min-height: 40px;
+                padding: 8px 8px;
+                border-radius: 6px;
+                white-space: nowrap;
+              "
+              type="button"
+            >
+              زبان: فارسی</button
+            ><button
+              style="
+                background: none;
+                border: 1px solid transparent;
+                color: rgb(29, 27, 24);
+                font-family: inherit;
+                font-size: 15px;
+                line-height: 24px;
+                min-height: 40px;
+                padding: 8px 8px;
+                border-radius: 6px;
+                white-space: nowrap;
+              "
+              type="button"
+            >
+              نما: خودکار</button
+            ><button
+              style="
+                background: none;
+                border: 1px solid transparent;
+                color: rgb(29, 27, 24);
+                font-family: inherit;
+                font-size: 15px;
+                line-height: 24px;
+                min-height: 40px;
+                padding: 8px 8px;
+                border-radius: 6px;
+                white-space: nowrap;
+              "
+              type="button"
+            >
+              سارا کاوه ▾
+            </button>
+          </header>
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              flex: 1 1 0%;
+              align-items: stretch;
+            "
+          >
+            <nav
+              aria-label="بخش‌ها"
+              style="
+                flex: 1 0 184px;
+                box-sizing: border-box;
+                padding: 16px 12px;
+                background: rgb(241, 239, 233);
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+              "
+            >
+              <span
+                style="
+                  font-size: 13px;
+                  line-height: 20px;
+                  color: rgb(92, 87, 79);
+                  padding: 8px 12px 4px;
+                "
+                >مشتری</span
+              ><a
+                aria-current="page"
+                href="10-reports.html"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 12px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  line-height: 24px;
+                  text-decoration: none;
+                  color: rgb(30, 79, 138);
+                  background: rgb(227, 236, 246);
+                  font-weight: 600;
+                "
+                ><svg
+                  aria-hidden="true"
+                  focusable="false"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  style="flex: none"
+                >
+                  <path
+                    d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM9 17h6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path
+                    d="M12 8.4L14.8 11.2L12 14L9.2 11.2Z"
+                    fill="currentColor"
+                  ></path></svg
+                ><span>گزارش‌ها</span></a
+              >
+            </nav>
+            <main
+              style="
+                flex: 999 1 560px;
+                min-width: 0px;
+                box-sizing: border-box;
+                padding: 24px 32px 48px;
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+              "
+            >
+              <div class="row" style="justify-content: space-between">
+                <a href="10-reports.html">گزارش‌ها</a>
+                <a class="btn" href="#">دریافت <bdi>PDF</bdi></a>
+              </div>
+              <article class="report">
+                <header
+                  style="display: flex; flex-direction: column; gap: 16px"
+                >
+                  <span class="kicker">گزارش ماهانه‌ی روندها</span>
+                  <div class="row" style="gap: 12px">
+                    <h1 class="display">استودیوی نمونه، آذر ۱۴۰۵</h1>
+                    <span class="trial">آزمایشی</span>
+                  </div>
+                  <p class="reading" style="color: var(--muted)">
+                    آن‌چه در ماه گذشته در فرهنگ و مد تغییر کرد، و آن‌چه برای
+                    برند معنا دارد.
+                  </p>
+
+                  <dl class="meta">
+                    <div>
+                      <dt>حوزه</dt>
+                      <dd>لباس بیرون زنان</dd>
+                    </div>
+                    <div>
+                      <dt>مخاطب</dt>
+                      <dd>زنان ۲۰ تا ۳۰ ساله‌ی شهرنشین</dd>
+                    </div>
+                    <div>
+                      <dt>دوره</dt>
+                      <dd>آذر ۱۴۰۵</dd>
+                    </div>
+                    <div>
+                      <dt>نسخه</dt>
+                      <dd>۱، آزمایشی</dd>
+                    </div>
+                    <div>
+                      <dt>تأیید</dt>
+                      <dd>مینا راد، ۳ دی ۱۴۰۵</dd>
+                    </div>
+                  </dl>
+                </header>
+                <div class="notice" role="note">
+                  <strong>گزارش آزمایشی</strong>
+                  <span style="flex: 1 1 320px"
+                    >روش این حوزه هنوز به دست کارشناس بازبینی نشده است. یافته‌ها
+                    را برای آزمودن بخوانید و پایه‌ی تصمیم‌های بزرگ نکنید. در
+                    <bdi>PDF</bdi> همین هشدار بر هر صفحه می‌آید.</span
+                  >
+                </div>
+                <section aria-labelledby="sec-summary">
+                  <h2 id="sec-summary">خلاصه</h2>
+                  <ol class="summary-list">
+                    <li>
+                      <div class="row">
+                        <span class="kicker">یافته‌ی ۱</span
+                        ><span class="level">روند فرهنگی</span>
+                      </div>
+                      <p class="reading">
+                        توجه به لباس‌های ماندگار بیشتر شده است.
+                      </p>
+                      <div class="row" style="gap: 8px 24px">
+                        <span class="meter"
+                          ><span class="label">شدت</span
+                          ><span class="bar" aria-hidden="true"
+                            ><span style="width: 74%"></span></span
+                          ><span>۷۴ از ۱۰۰</span></span
+                        ><span class="meter"
+                          ><span class="label">اطمینان</span
+                          ><span class="marks" aria-hidden="true">◆◆◆</span
+                          ><span>زیاد</span></span
+                        >
+                      </div>
+                      <p>
+                        <span class="label">کار پیشنهادی:</span> یک کت ساده از
+                        پارچه‌ی ضخیم با دوخت نمایان را با ۴۰ عدد و خدمات تعمیر
+                        بیازمایید.
+                      </p>
+                    </li>
+                    <li>
+                      <div class="row">
+                        <span class="kicker">یافته‌ی ۲</span
+                        ><span class="level">روند حوزه</span>
+                      </div>
+                      <p class="reading">
+                        علاقه به رنگ‌های خاک در مد خیابانی بیشتر شده است: ۱٫۶
+                        برابر سال گذشته.
+                      </p>
+                      <div class="row" style="gap: 8px 24px">
+                        <span class="meter"
+                          ><span class="label">شدت</span
+                          ><span class="bar" aria-hidden="true"
+                            ><span style="width: 62%"></span></span
+                          ><span>۶۲ از ۱۰۰</span></span
+                        ><span class="meter"
+                          ><span class="label">اطمینان</span
+                          ><span class="marks" aria-hidden="true">◆◆◇</span
+                          ><span>متوسط</span></span
+                        >
+                      </div>
+                      <p>
+                        <span class="label">کار پیشنهادی:</span> در مجموعه‌ی
+                        بهار، قهوه‌ای و نخودی را کنار رنگ‌های همیشگی بیازمایید.
+                      </p>
+                    </li>
+                  </ol>
+                </section>
+                <section aria-labelledby="f1">
+                  <span class="kicker">یافته‌ی ۱</span>
+                  <h2
+                    id="f1"
+                    style="font-size: 24px; line-height: 36px; font-weight: 700"
+                  >
+                    توجه به لباس‌های ماندگار بیشتر شده است
+                  </h2>
+                  <div class="row" style="gap: 8px 24px">
+                    <span class="level">روند فرهنگی</span
+                    ><span class="meter"
+                      ><span class="label">شدت</span
+                      ><span class="bar" aria-hidden="true"
+                        ><span style="width: 74%"></span></span
+                      ><span>۷۴ از ۱۰۰</span></span
+                    ><span class="meter"
+                      ><span class="label">اطمینان</span
+                      ><span class="marks" aria-hidden="true">◆◆◆</span
+                      ><span>زیاد</span></span
+                    >
+                  </div>
+                  <div class="with-aside">
+                    <div class="reading">
+                      <p>
+                        <span class="s s-on"
+                          >سهم حساب‌هایی که در شبکه‌ی الف درباره‌ی تعمیر نمایان
+                          می‌نویسند، ۱٫۹ برابر سال گذشته است، بین ۱٫۶ تا ۲٫۳
+                          برابر.</span
+                        ><button
+                          class="ref"
+                          type="button"
+                          aria-expanded="true"
+                          aria-controls="ev-s1"
+                        >
+                          [۱]
+                        </button>
+                        <span class="s"
+                          >بازدید صفحه‌های مرتبط در ویکی‌پدیای فارسی نیز افزایش
+                          یافته است.</span
+                        ><button
+                          class="ref"
+                          type="button"
+                          aria-expanded="false"
+                        >
+                          [۲]
+                        </button>
+                      </p>
+                      <p>
+                        <span class="label">شواهد مخالف:</span>
+                        <span class="s"
+                          >پست‌های «حراج» و «خرید ارزان» در شبکه‌ی الف کم نشده
+                          است.</span
+                        ><button
+                          class="ref"
+                          type="button"
+                          aria-expanded="false"
+                        >
+                          [۳]
+                        </button>
+                      </p>
+                      <p>
+                        <span class="label">چه چیزی را نمی‌دانیم:</span> داده‌ی
+                        فروش نداریم، پس نمی‌گوییم مردم بیشتر لباس بادوام
+                        می‌خرند.
+                      </p>
+                      <p>
+                        یکی از دلیل‌های ممکن، گرانی لباس تازه است. این برداشت
+                        ماست، نه یافته.
+                      </p>
+                    </div>
+                    <aside
+                      class="aside card"
+                      id="ev-s1"
+                      aria-label="شواهد جمله‌ی انتخاب‌شده"
+                    >
+                      <h3
+                        style="
+                          margin: 0;
+                          font-size: 15px;
+                          line-height: 24px;
+                          font-weight: 600;
+                        "
+                      >
+                        شواهد این جمله
+                      </h3>
+                      <ol class="ev">
+                        <li>
+                          <span class="label">[۱] شبکه‌ی الف</span>
+                          <span class="small"
+                            >سیگنال «تعمیر نمایان»، ۳۴۰ حساب متفاوت، گردآوری ۱
+                            دی ۱۴۰۵</span
+                          >
+                          <blockquote>
+                            «زانوی شلوار پاره شد، با نخ قرمز وصله‌ی نمایان زدم.»
+                          </blockquote>
+                          <span class="small"
+                            >نام صاحب پست و پیوند آن نشان داده نمی‌شود.</span
+                          >
+                        </li>
+                      </ol>
+                    </aside>
+                  </div>
+                  <div>
+                    <p class="label" style="margin-bottom: 8px">
+                      در کدام حوزه‌ها دیده شد
+                    </p>
+                    <ul class="domains">
+                      <li class="first">موسیقی، از مهر</li>
+                      <li class="first">بازفروش و تعمیر، از مهر</li>
+                      <li>صنایع دستی، از آبان</li>
+                      <li>مد خیابانی، از آبان</li>
+                      <li>سازندگان و فروشگاه‌ها، از آذر</li>
+                      <li class="none">فیلم و سریال، بی‌حرکت</li>
+                    </ul>
+                    <p class="small" style="margin-top: 8px">
+                      موسیقی و بازفروش نخست حرکت کردند، تقریباً هم‌زمان.
+                    </p>
+                  </div>
+                  <figure>
+                    <figcaption>
+                      سهم حساب‌هایی که درباره‌ی تعمیر نمایان نوشته‌اند، هفته به
+                      هفته
+                    </figcaption>
+
+                    <svg
+                      role="img"
+                      aria-labelledby="ch1t ch1d"
+                      viewBox="0 0 600 200"
+                      width="100%"
+                      style="max-width: 600px; height: auto"
+                    >
+                      <title id="ch1t">
+                        سهم حساب‌هایی که درباره‌ی تعمیر نمایان نوشته‌اند، هفته
+                        به هفته
+                      </title>
+                      <desc id="ch1d">
+                        امسال از حدود ۳٪ به ۶٪ رسیده است؛ سال گذشته نزدیک ۳٪
+                        ماند. پنج هفته در اردیبهشت و خرداد داده نیست.
+                      </desc>
+                      <line
+                        x1="40"
+                        x2="560"
+                        y1="172"
+                        y2="172"
+                        stroke="#d9d5cb"
+                      />
+                      <text x="564" y="176" font-size="13" fill="#5c574f">
+                        ۰٪
+                      </text>
+                      <line
+                        x1="40"
+                        x2="560"
+                        y1="94.0"
+                        y2="94.0"
+                        stroke="#d9d5cb"
+                        stroke-dasharray="2 4"
+                      />
+                      <text x="564" y="98.0" font-size="13" fill="#5c574f">
+                        ۶٪
+                      </text>
+                      <rect
+                        x="353.5"
+                        y="16"
+                        width="52.1"
+                        height="156"
+                        fill="#e6e2d8"
+                      />
+                      <text
+                        x="379.6"
+                        y="30"
+                        font-size="13"
+                        fill="#5c574f"
+                        text-anchor="middle"
+                      >
+                        بدون داده
+                      </text>
+                      <path
+                        d="M560.0 131.3 L551.0 127.1 L542.0 132.7 L532.9 128.6 L523.9 132.8 L514.9 125.8 L505.9 124.4 L496.9 126.1 L487.8 122.7 L478.8 128.4 L469.8 124.5 L460.8 125.7 L451.8 126.0 L442.7 127.6 L433.7 124.0 L424.7 123.4 L415.7 128.9 L406.7 127.5 M352.5 135.1 L343.5 134.5 L334.5 132.0 L325.5 139.0 L316.5 134.6 L307.5 137.7 L298.4 138.3 L289.4 138.7 L280.4 131.1 L271.4 137.4 L262.4 135.8 L253.3 133.8 L244.3 128.2 L235.3 135.9 L226.3 131.4 L217.3 129.7 L208.2 125.6 L199.2 125.6 L190.2 124.6 L181.2 130.1 L172.2 128.3 L163.1 128.5 L154.1 122.7 L145.1 121.8 L136.1 130.1 L127.1 129.9 L118.0 129.5 L109.0 129.7 L100.0 127.4"
+                        fill="none"
+                        stroke="#5c574f"
+                        stroke-width="1"
+                      />
+                      <path
+                        d="M560.0 130.1 L551.0 132.2 L542.0 125.4 L532.9 132.6 L523.9 126.2 L514.9 127.9 L505.9 131.5 L496.9 125.1 L487.8 130.7 L478.8 125.0 L469.8 129.1 L460.8 128.3 L451.8 123.3 L442.7 117.4 L433.7 125.9 L424.7 123.9 L415.7 117.9 L406.7 113.0 M352.5 116.9 L343.5 117.9 L334.5 117.4 L325.5 114.1 L316.5 106.6 L307.5 114.0 L298.4 107.9 L289.4 106.2 L280.4 108.7 L271.4 105.5 L262.4 110.9 L253.3 109.9 L244.3 107.1 L235.3 99.9 L226.3 102.2 L217.3 102.7 L208.2 98.1 L199.2 98.8 L190.2 99.8 L181.2 92.3 L172.2 92.5 L163.1 97.3 L154.1 91.9 L145.1 91.5 L136.1 85.8 L127.1 86.6 L118.0 91.2 L109.0 81.1 L100.0 91.2"
+                        fill="none"
+                        stroke="#1e4f8a"
+                        stroke-width="2"
+                      />
+                      <text
+                        x="96.0"
+                        y="83.2"
+                        font-size="13"
+                        fill="#1e4f8a"
+                        text-anchor="start"
+                      >
+                        امسال
+                      </text>
+                      <text
+                        x="96.0"
+                        y="145.4"
+                        font-size="13"
+                        fill="#5c574f"
+                        text-anchor="start"
+                      >
+                        سال گذشته
+                      </text>
+                      <text
+                        x="560.0"
+                        y="196"
+                        font-size="13"
+                        fill="#5c574f"
+                        text-anchor="middle"
+                      >
+                        دی ۱۴۰۴
+                      </text>
+                      <text
+                        x="100.0"
+                        y="196"
+                        font-size="13"
+                        fill="#5c574f"
+                        text-anchor="middle"
+                      >
+                        آذر ۱۴۰۵
+                      </text>
+                    </svg>
+                    <details>
+                      <summary>همین عددها در جدول</summary>
+                      <table class="t" style="max-width: 480px">
+                        <thead>
+                          <tr>
+                            <th scope="col">ماه</th>
+                            <th scope="col">امسال</th>
+                            <th scope="col">سال گذشته</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">مهر</th>
+                            <td>۴٫۲٪</td>
+                            <td>۳٫۱٪</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">آبان</th>
+                            <td>۵٫۰٪</td>
+                            <td>۳٫۰٪</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">آذر</th>
+                            <td>۵٫۹٪</td>
+                            <td>۳٫۱٪</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </details>
+                  </figure>
+                  <div class="feedback" role="group" aria-labelledby="fb1">
+                    <p id="fb1" class="label">این برایتان تازه بود؟</p>
+                    <div class="row">
+                      <button class="btn" type="button" aria-pressed="false">
+                        برایم تازه بود</button
+                      ><button class="btn" type="button" aria-pressed="false">
+                        از پیش می‌دانستم</button
+                      ><button class="btn" type="button" aria-pressed="false">
+                        به کارم نیامد
+                      </button>
+                    </div>
+                  </div>
+                </section>
+                <section aria-labelledby="f2">
+                  <span class="kicker">یافته‌ی ۲</span>
+                  <h2
+                    id="f2"
+                    style="font-size: 24px; line-height: 36px; font-weight: 700"
+                  >
+                    علاقه به رنگ‌های خاک در مد خیابانی بیشتر شده است
+                  </h2>
+                  <div class="row" style="gap: 8px 24px">
+                    <span class="level">روند حوزه</span
+                    ><span class="meter"
+                      ><span class="label">شدت</span
+                      ><span class="bar" aria-hidden="true"
+                        ><span style="width: 62%"></span></span
+                      ><span>۶۲ از ۱۰۰</span></span
+                    ><span class="meter"
+                      ><span class="label">اطمینان</span
+                      ><span class="marks" aria-hidden="true">◆◆◇</span
+                      ><span>متوسط</span></span
+                    >
+                  </div>
+                  <div class="reading">
+                    <p>
+                      <span class="s"
+                        >سهم حساب‌هایی که در شبکه‌ی الف از قهوه‌ای و نخودی
+                        می‌نویسند، ۱٫۶ برابر سال گذشته است.</span
+                      ><button class="ref" type="button" aria-expanded="false">
+                        [۴]
+                      </button>
+                      <span class="s"
+                        >بازدید صفحه‌ی «رنگ گردویی» در ویکی‌پدیای فارسی نیز
+                        افزایش یافته است.</span
+                      ><button class="ref" type="button" aria-expanded="false">
+                        [۵]
+                      </button>
+                    </p>
+                    <p>
+                      <span class="label">شواهد مخالف:</span>
+                      <span class="s"
+                        >در شبکه‌ی ب، سهم این رنگ‌ها تغییری نکرده است.</span
+                      ><button class="ref" type="button" aria-expanded="false">
+                        [۶]
+                      </button>
+                    </p>
+                    <p>
+                      <span class="label">چه چیزی را نمی‌دانیم:</span> این تغییر
+                      فقط در مد خیابانی دیده شد، نه در حوزه‌های دیگر.
+                    </p>
+                  </div>
+
+                  <div>
+                    <p class="label" style="margin-bottom: 8px">
+                      در کدام حوزه‌ها دیده شد
+                    </p>
+                    <ul class="domains">
+                      <li class="first">مد خیابانی، از آبان</li>
+                      <li class="none">هنر و طراحی، بی‌حرکت</li>
+                      <li class="none">سازندگان و فروشگاه‌ها، بی‌حرکت</li>
+                    </ul>
+                  </div>
+                  <figure>
+                    <figcaption>
+                      سهم حساب‌هایی که از قهوه‌ای و نخودی نوشته‌اند، هفته به
+                      هفته
+                    </figcaption>
+
+                    <svg
+                      role="img"
+                      aria-labelledby="ch2t ch2d"
+                      viewBox="0 0 600 200"
+                      width="100%"
+                      style="max-width: 600px; height: auto"
+                    >
+                      <title id="ch2t">
+                        سهم حساب‌هایی که از قهوه‌ای و نخودی نوشته‌اند، هفته به
+                        هفته
+                      </title>
+                      <desc id="ch2d">
+                        امسال از حدود ۳٪ به ۵٪ رسیده است؛ سال گذشته نزدیک ۳٪
+                        ماند. پنج هفته در اردیبهشت و خرداد داده نیست.
+                      </desc>
+                      <line
+                        x1="40"
+                        x2="560"
+                        y1="172"
+                        y2="172"
+                        stroke="#d9d5cb"
+                      />
+                      <text x="564" y="176" font-size="13" fill="#5c574f">
+                        ۰٪
+                      </text>
+                      <line
+                        x1="40"
+                        x2="560"
+                        y1="94.0"
+                        y2="94.0"
+                        stroke="#d9d5cb"
+                        stroke-dasharray="2 4"
+                      />
+                      <text x="564" y="98.0" font-size="13" fill="#5c574f">
+                        ۶٪
+                      </text>
+                      <rect
+                        x="353.5"
+                        y="16"
+                        width="52.1"
+                        height="156"
+                        fill="#e6e2d8"
+                      />
+                      <text
+                        x="379.6"
+                        y="30"
+                        font-size="13"
+                        fill="#5c574f"
+                        text-anchor="middle"
+                      >
+                        بدون داده
+                      </text>
+                      <path
+                        d="M560.0 126.1 L551.0 130.1 L542.0 124.1 L532.9 129.6 L523.9 132.4 L514.9 126.2 L505.9 124.2 L496.9 129.2 L487.8 130.9 L478.8 128.3 L469.8 121.7 L460.8 124.0 L451.8 130.8 L442.7 129.8 L433.7 131.7 L424.7 132.6 L415.7 125.5 L406.7 132.6 M352.5 131.4 L343.5 137.3 L334.5 134.6 L325.5 137.0 L316.5 136.6 L307.5 129.4 L298.4 131.1 L289.4 136.2 L280.4 129.9 L271.4 136.6 L262.4 134.3 L253.3 129.0 L244.3 130.6 L235.3 135.6 L226.3 125.8 L217.3 133.2 L208.2 132.1 L199.2 126.1 L190.2 130.1 L181.2 130.0 L172.2 131.8 L163.1 131.3 L154.1 125.9 L145.1 129.2 L136.1 125.4 L127.1 127.9 L118.0 127.2 L109.0 122.2 L100.0 127.5"
+                        fill="none"
+                        stroke="#5c574f"
+                        stroke-width="1"
+                      />
+                      <path
+                        d="M560.0 129.7 L551.0 128.2 L542.0 123.3 L532.9 129.1 L523.9 128.3 L514.9 127.0 L505.9 132.0 L496.9 127.4 L487.8 125.6 L478.8 123.1 L469.8 131.9 L460.8 128.8 L451.8 131.2 L442.7 121.4 L433.7 122.5 L424.7 130.6 L415.7 118.0 L406.7 117.8 M352.5 126.7 L343.5 124.5 L334.5 123.4 L325.5 125.6 L316.5 119.4 L307.5 119.2 L298.4 113.4 L289.4 117.1 L280.4 115.0 L271.4 116.2 L262.4 113.6 L253.3 115.7 L244.3 117.4 L235.3 107.5 L226.3 106.9 L217.3 108.3 L208.2 109.4 L199.2 113.9 L190.2 114.4 L181.2 113.0 L172.2 115.2 L163.1 105.6 L154.1 109.7 L145.1 103.2 L136.1 108.5 L127.1 100.5 L118.0 101.2 L109.0 111.6 L100.0 108.2"
+                        fill="none"
+                        stroke="#1e4f8a"
+                        stroke-width="2"
+                      />
+                      <text
+                        x="96.0"
+                        y="100.2"
+                        font-size="13"
+                        fill="#1e4f8a"
+                        text-anchor="start"
+                      >
+                        امسال
+                      </text>
+                      <text
+                        x="96.0"
+                        y="145.5"
+                        font-size="13"
+                        fill="#5c574f"
+                        text-anchor="start"
+                      >
+                        سال گذشته
+                      </text>
+                      <text
+                        x="560.0"
+                        y="196"
+                        font-size="13"
+                        fill="#5c574f"
+                        text-anchor="middle"
+                      >
+                        دی ۱۴۰۴
+                      </text>
+                      <text
+                        x="100.0"
+                        y="196"
+                        font-size="13"
+                        fill="#5c574f"
+                        text-anchor="middle"
+                      >
+                        آذر ۱۴۰۵
+                      </text>
+                    </svg>
+                    <details>
+                      <summary>همین عددها در جدول</summary>
+                      <table class="t" style="max-width: 480px">
+                        <thead>
+                          <tr>
+                            <th scope="col">ماه</th>
+                            <th scope="col">امسال</th>
+                            <th scope="col">سال گذشته</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="row">مهر</th>
+                            <td>۳٫۸٪</td>
+                            <td>۳٫۰٪</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">آبان</th>
+                            <td>۴٫۴٪</td>
+                            <td>۲٫۹٪</td>
+                          </tr>
+                          <tr>
+                            <th scope="row">آذر</th>
+                            <td>۴٫۸٪</td>
+                            <td>۳٫۰٪</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </details>
+                  </figure>
+                  <div class="feedback" role="group" aria-labelledby="fb2">
+                    <p id="fb2" class="label">این برایتان تازه بود؟</p>
+                    <div class="row">
+                      <button class="btn" type="button" aria-pressed="false">
+                        برایم تازه بود</button
+                      ><button class="btn" type="button" aria-pressed="false">
+                        از پیش می‌دانستم</button
+                      ><button class="btn" type="button" aria-pressed="false">
+                        به کارم نیامد
+                      </button>
+                    </div>
+                  </div>
+                </section>
+                <section aria-labelledby="sec-dir">
+                  <h2 id="sec-dir">
+                    جهت طراحی: کتی که پس از پنج سال زیباتر است
+                  </h2>
+                  <div class="reading">
+                    <p>
+                      <span class="label">برای چه کسی:</span> زنانی که سالی یک
+                      بار کت می‌خرند و آن را سال‌ها می‌پوشند.
+                    </p>
+                    <p>
+                      <span class="label">ایده:</span> یک کت ساده از پشم ضخیم که
+                      تعمیر روی آن خوب می‌نشیند.
+                    </p>
+                  </div>
+                  <ul class="attrs" aria-label="ویژگی‌ها">
+                    <li>
+                      <span class="mark-observed">دیده‌شده</span> رنگ گردویی
+                    </li>
+                    <li>
+                      <span class="mark-observed">دیده‌شده</span> دوخت نمایان در
+                      نقطه‌های پرفشار
+                    </li>
+                    <li>
+                      <span class="mark-proposed">پیشنهادی</span> فرم راسته، با
+                      جای لایه‌پوشی؛ دلیل: با لباس‌های فعلی برند جور است.
+                    </li>
+                  </ul>
+                  <div class="reading">
+                    <p>
+                      <span class="label">نخست بیازمایید:</span> ۴۰ عدد با خدمات
+                      تعمیر در دو فروشگاه. اگر تا پایان اسفند کمتر از نیمی فروش
+                      رفت، بایستید.
+                    </p>
+                    <p>
+                      <span class="label">امتیاز:</span> ۶۵ تا ۷۳ از ۱۰۰. شتاب
+                      فرهنگی و تناسب با برند بیشترین سهم را دارند؛ ارتباط با
+                      بازار را تنها از برچسب‌های نمایه حساب کردیم.
+                    </p>
+                  </div>
+                </section>
+                <section aria-labelledby="sec-watch">
+                  <h2 id="sec-watch">فهرست پایش</h2>
+                  <p class="notice">
+                    <strong>هنوز ثابت نشده</strong
+                    ><span>این‌ها را روند ننامید.</span>
+                  </p>
+                  <ul class="ev">
+                    <li>
+                      <span class="label">جلیقه‌ی بافتنی، نشانه‌ی زودهنگام</span
+                      ><span class="small"
+                        >سه ماه پیاپی بالا رفته است: ۱٫۵، ۱٫۷ و ۱٫۸ برابر، در
+                        شبکه‌ی الف و ویکی‌پدیای فارسی.</span
+                      >
+                    </li>
+                    <li>
+                      <span class="label">سفال آبی، نشانه‌ی زودهنگام</span
+                      ><span class="small"
+                        >۱٫۵، ۱٫۶ و ۱٫۶ برابر، در شبکه‌ی الف و شبکه‌ی ب.</span
+                      >
+                    </li>
+                    <li>
+                      <span class="label">کلاه لبه‌دار، جهش ناگهانی</span
+                      ><span class="small"
+                        >در چهار هفته ۳٫۱ برابر شد، فقط در شبکه‌ی الف. ممکن است
+                        زود بگذرد.</span
+                      >
+                    </li>
+                  </ul>
+                </section>
+                <section aria-labelledby="sec-limits">
+                  <h2 id="sec-limits">چه چیزی را نتوانستیم ببینیم</h2>
+                  <div class="reading">
+                    <p>
+                      داده‌ی فروش نداشتیم، پس درباره‌ی رفتار خرید چیزی
+                      نمی‌گوییم.
+                    </p>
+                    <p>
+                      «مجله‌ی نمونه» در هفته ۲۳ آذر پاسخ نداد؛ مقاله‌های آن هفته
+                      شمرده نشد.
+                    </p>
+                    <p>
+                      شبکه‌ی الف پنج هفته داده نداد، از هفته ۷ اردیبهشت تا هفته
+                      ۴ خرداد ۱۴۰۵؛ نمودارها این هفته‌ها را خالی نشان می‌دهند.
+                    </p>
+                    <p>
+                      در آزمون سال گذشته، از هر ۱۰ تغییری که بعداً ثابت شد، ۳ تا
+                      را دیر دیدیم.
+                    </p>
+                  </div>
+                </section>
+                <section aria-labelledby="sec-method">
+                  <h2 id="sec-method">روش و منبع‌ها</h2>
+                  <div class="reading">
+                    <p>
+                      هر یافته دست‌کم در دو منبع مستقل دیده شده است. روش نسخه‌ی
+                      ۱٫۰، بسته‌ی مد نسخه‌ی ۱٫۰، آزمایشی: همه‌ی بررسی‌های بسته
+                      جز بازبینی کارشناس را گذرانده است.
+                    </p>
+                    <p>
+                      یک مدل زبانی پیش‌نویس جمله‌ها را نوشت. مینا راد همه‌ی ۱۸
+                      ادعا را با شواهدشان خواند و تأیید کرد.
+                    </p>
+                  </div>
+                  <ol class="sources">
+                    <li>
+                      شبکه‌ی الف، پست‌های ۳۴۰ حساب درباره‌ی تعمیر نمایان، ۱ مهر
+                      تا ۳۰ آذر ۱۴۰۵ (۲۳ سپتامبر تا ۲۱ دسامبر ۲۰۲۶).
+                    </li>
+                    <li>
+                      ویکی‌پدیای فارسی، بازدید صفحه‌های تعمیر لباس، ۱ مهر تا ۳۰
+                      آذر ۱۴۰۵ (۲۳ سپتامبر تا ۲۱ دسامبر ۲۰۲۶).
+                      <a href="#">دیدن در منبع</a>
+                    </li>
+                    <li>
+                      شبکه‌ی الف، پست‌های «حراج» و «خرید ارزان»، آذر ۱۴۰۵ (۲۲
+                      نوامبر تا ۲۱ دسامبر ۲۰۲۶).
+                    </li>
+                    <li>
+                      شبکه‌ی الف، پست‌های رنگ، آذر ۱۴۰۵ (۲۲ نوامبر تا ۲۱ دسامبر
+                      ۲۰۲۶).
+                    </li>
+                    <li>
+                      ویکی‌پدیای فارسی، بازدید صفحه‌ی «رنگ گردویی»، ۱ مهر تا ۳۰
+                      آذر ۱۴۰۵ (۲۳ سپتامبر تا ۲۱ دسامبر ۲۰۲۶).
+                      <a href="#">دیدن در منبع</a>
+                    </li>
+                    <li>
+                      شبکه‌ی ب، پست‌های رنگ، آذر ۱۴۰۵ (۲۲ نوامبر تا ۲۱ دسامبر
+                      ۲۰۲۶).
+                    </li>
+                    <li>
+                      مجله‌ی نمونه، مقاله‌ی ۱۲ آذر ۱۴۰۵ (۳ دسامبر ۲۰۲۶).
+                      <span class="small">این منبع دیگر در دسترس نیست.</span>
+                    </li>
+                  </ol>
+                </section>
+              </article>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="proto/flows.js"></script>
+    <script src="proto/proto.js"></script>
+  </body>
+</html>

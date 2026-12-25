@@ -1,0 +1,496 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+  <head>
+    <!-- Wireframe, issue #141. Synthetic data only. See README.md in this folder. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="utf-8" />
+    <title>کلیدها – سیگنال‌ها</title>
+
+    <style>
+      body {
+        margin: 0;
+      }
+      a {
+        color: #1e4f8a;
+      }
+      a:hover {
+        color: #1d1b18;
+      }
+      :focus-visible {
+        outline: 2px solid #1e4f8a;
+        outline-offset: 2px;
+      }
+      .t {
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: clip;
+        font-variant-numeric: tabular-nums;
+      }
+      .t th,
+      .t td {
+        text-align: start;
+        vertical-align: middle;
+        padding: 8px 12px;
+        font-size: 15px;
+        line-height: 24px;
+        font-weight: 400;
+        border-bottom: 1px solid #d9d5cb;
+      }
+      .t thead th {
+        font-size: 13px;
+        line-height: 20px;
+        color: #5c574f;
+        background: #f1efe9;
+        font-weight: 600;
+      }
+      .t tbody th {
+        font-weight: 600;
+      }
+      .t tbody tr:last-child > * {
+        border-bottom: 0;
+      }
+
+      /* Targets: at least 40 px, 32 px in dense tables (design system). Links inside sentences are exempt. */
+      :where(
+        a[href]:not(:where(p, li, blockquote, dd, .reading) a),
+        button,
+        summary
+      ) {
+        min-height: 40px;
+        box-sizing: border-box;
+      }
+      :where(a[href]:not(:where(p, li, blockquote, dd, .reading) a), summary) {
+        display: inline-flex;
+        align-items: center;
+      }
+      :where(label:has(input[type="checkbox"], input[type="radio"])) {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+      }
+      :where(td, th) :where(a[href], button, label:has(input)) {
+        min-height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="dc-root">
+      <div class="sc-host" data-sc-name="StateKeys">
+        <div
+          dir="rtl"
+          lang="fa"
+          style="
+            min-height: 320px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            background: rgb(251, 250, 247);
+            color: rgb(29, 27, 24);
+            font-family: Vazirmatn, system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 24px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 16px;
+              padding: 24px 32px;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                background: rgb(255, 255, 255);
+                border: 1px solid rgb(217, 213, 203);
+                border-radius: 10px;
+                padding: 24px;
+                box-shadow: rgba(29, 27, 24, 0.16) 0px 8px 32px;
+              "
+            >
+              <h2
+                style="
+                  margin: 0px;
+                  font-size: 18px;
+                  line-height: 28px;
+                  font-weight: 600;
+                "
+              >
+                کلیدها
+              </h2>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 12px;
+                "
+              >
+                <span style="min-width: 140px"
+                  ><bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >J</bdi
+                  >
+                  <bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >K</bdi
+                  ></span
+                >
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  سیگنال بعدی و پیشین
+                </p>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 12px;
+                "
+              >
+                <span style="min-width: 140px"
+                  ><bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >Enter</bdi
+                  ></span
+                >
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  باز کردن
+                </p>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 12px;
+                "
+              >
+                <span style="min-width: 140px"
+                  ><bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >A</bdi
+                  ></span
+                >
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  پذیرفتن
+                </p>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 12px;
+                "
+              >
+                <span style="min-width: 140px"
+                  ><bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >R</bdi
+                  ></span
+                >
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  رد کردن
+                </p>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 12px;
+                "
+              >
+                <span style="min-width: 140px"
+                  ><bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >M</bdi
+                  ></span
+                >
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  ادغام
+                </p>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 12px;
+                "
+              >
+                <span style="min-width: 140px"
+                  ><bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >F</bdi
+                  ></span
+                >
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  صافی‌ها
+                </p>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 12px;
+                "
+              >
+                <span style="min-width: 140px"
+                  ><bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >1</bdi
+                  >
+                  <bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >2</bdi
+                  >
+                  <bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >3</bdi
+                  ></span
+                >
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  پاسخ در سنجش معنا
+                </p>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 12px;
+                "
+              >
+                <span style="min-width: 140px"
+                  ><bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >1</bdi
+                  ><span> تا </span
+                  ><bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >8</bdi
+                  ></span
+                >
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  دلیل رد، پس از R
+                </p>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 12px;
+                "
+              >
+                <span style="min-width: 140px"
+                  ><bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >?</bdi
+                  ></span
+                >
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  باز کردن همین فهرست
+                </p>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 12px;
+                "
+              >
+                <span style="min-width: 140px"
+                  ><bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >Alt+↑</bdi
+                  >
+                  <bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >Alt+↓</bdi
+                  ></span
+                >
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  ادعای پیشین و بعدی
+                </p>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 12px;
+                "
+              >
+                <span style="min-width: 140px"
+                  ><bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >Alt+Y</bdi
+                  >
+                  <bdi
+                    dir="ltr"
+                    style="
+                      font-size: 13px;
+                      line-height: 18px;
+                      border: 1px solid;
+                      border-radius: 6px;
+                      padding: 0px 4px;
+                    "
+                    >Alt+N</bdi
+                  ></span
+                >
+                <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                  تأیید یا بازنویسی ادعا
+                </p>
+              </div>
+              <p
+                style="
+                  margin: 0px;
+                  font-size: 13px;
+                  line-height: 20px;
+                  color: rgb(92, 87, 79);
+                "
+              >
+                کلیدها فقط بیرون از خانه‌های متن کار می‌کنند.
+              </p>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 8px;
+                  padding-top: 8px;
+                "
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="proto/flows.js"></script>
+    <script src="proto/proto.js"></script>
+  </body>
+</html>

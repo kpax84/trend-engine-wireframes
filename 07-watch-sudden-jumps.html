@@ -1,0 +1,966 @@
+<!doctype html>
+
+<html dir="rtl" lang="fa">
+  <head>
+    <!-- Wireframe, issues #136 and #141. Synthetic data only. Checked against docs/design/screens.md; see README.md in this folder. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="utf-8" />
+    <title>جهش‌های ناگهانی – فهرست پایش</title>
+    <style>
+      body {
+        margin: 0;
+      }
+      a {
+        color: #1e4f8a;
+      }
+      a:hover {
+        color: #1d1b18;
+      }
+      :focus-visible {
+        outline: 2px solid #1e4f8a;
+        outline-offset: 2px;
+      }
+      .t {
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: clip;
+        font-variant-numeric: tabular-nums;
+      }
+      .t th,
+      .t td {
+        text-align: start;
+        vertical-align: middle;
+        padding: 8px 12px;
+        font-size: 15px;
+        line-height: 24px;
+        font-weight: 400;
+        border-bottom: 1px solid #d9d5cb;
+      }
+      .t thead th {
+        font-size: 13px;
+        line-height: 20px;
+        color: #5c574f;
+        background: #f1efe9;
+        font-weight: 600;
+      }
+      .t tbody th {
+        font-weight: 600;
+      }
+      .t tbody tr:last-child > * {
+        border-bottom: 0;
+      }
+
+      /* Targets: at least 40 px, 32 px in dense tables (design system). Links inside sentences are exempt. */
+      :where(
+        a[href]:not(:where(p, li, blockquote, dd, .reading) a),
+        button,
+        summary
+      ) {
+        min-height: 40px;
+        box-sizing: border-box;
+      }
+      :where(a[href]:not(:where(p, li, blockquote, dd, .reading) a), summary) {
+        display: inline-flex;
+        align-items: center;
+      }
+      :where(label:has(input[type="checkbox"], input[type="radio"])) {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+      }
+      :where(td, th) :where(a[href], button, label:has(input)) {
+        min-height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="dc-root">
+      <div class="sc-host" data-sc-name="p5">
+        <div
+          dir="rtl"
+          lang="fa"
+          style="
+            min-height: 760px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            background: rgb(251, 250, 247);
+            color: rgb(29, 27, 24);
+            font-family: Vazirmatn, system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 24px;
+          "
+        >
+          <header
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              gap: 4px 12px;
+              padding: 8px 24px;
+              border-bottom: 1px solid rgb(217, 213, 203);
+              background: rgb(255, 255, 255);
+            "
+          >
+            <span
+              style="
+                display: inline-flex;
+                align-items: center;
+                margin-inline-end: 12px;
+                padding-block: 4px;
+              "
+              ><svg
+                aria-label="ترند انجین"
+                focusable="false"
+                height="28"
+                role="img"
+                viewbox="0 0 261.64 64"
+                width="115"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M16.08 23.39 12.1 27.4 16.08 31.38 20.09 27.4ZM16.35 48.75Q13.01 48.75 11.1 47.62Q9.19 46.49 8.39 44.6Q7.58 42.71 7.58 40.43Q7.58 38.4 8.14 36.08Q8.69 33.76 9.5 31.39L4.27 29.37Q3.19 32.19 2.6 35.06Q2.02 37.93 2.02 40.62Q2.02 44.65 3.53 47.88Q5.03 51.1 8.21 52.98Q11.38 54.87 16.35 54.87Q20.79 54.87 23.89 53.3Q26.99 51.73 28.75 48.86Q30.51 45.99 30.9 42.12Q31.56 42.62 32.34 42.81Q33.11 43 34.21 43H35.03V36.8H34.12Q32.52 36.8 31.67 35.92Q30.83 35.04 30.41 33.78L28.58 28.21L22.85 30.38Q23.78 32.65 24.56 35.3Q25.35 37.94 25.35 40.49Q25.35 42.8 24.52 44.67Q23.7 46.54 21.74 47.64Q19.79 48.75 16.35 48.75ZM34.11 36.8V43H37.59V36.8ZM44.07 46.09 40.27 49.88 44.07 53.71 47.88 49.88ZM36.28 46.09 32.51 49.88 36.28 53.71 40.12 49.88ZM43.59 27.56Q43.7 28.74 43.77 29.98Q43.83 31.21 43.83 32.51Q43.83 34.9 42.82 35.85Q41.8 36.8 39.18 36.8H36.97V43H39.18Q41.37 43 43.32 42.19Q45.27 41.39 46.63 39.91Q47.33 40.83 48.28 41.53Q49.23 42.22 50.47 42.61Q51.72 43 53.28 43H53.82V36.8H53.33Q52.04 36.8 51.21 36.43Q50.38 36.06 49.95 35.28Q49.52 34.49 49.44 33.28L49 26.91ZM68.7 45.87 64.71 49.88 68.7 53.86 72.7 49.88ZM83.77 28.22Q81.9 28.18 79.84 27.57Q77.77 26.96 75.69 26.06Q73.6 25.17 71.63 24.28Q69.66 23.39 67.98 22.8Q66.29 22.21 65.03 22.21Q62.02 22.21 59.78 23.92Q57.53 25.64 55.93 28.26L55.03 29.72L59.88 32.09L60.99 30.7Q61.68 29.8 62.7 29.01Q63.72 28.22 65 28.22Q65.42 28.22 66.26 28.48Q67.09 28.75 68.28 29.21Q69.47 29.66 70.96 30.25Q72.45 30.84 74.19 31.48Q71.53 32.76 69.34 33.75Q67.14 34.75 65.16 35.42Q63.17 36.1 61.14 36.45Q59.12 36.8 56.79 36.8H52.87V43H56.72Q59.96 43 62.91 42.3Q65.86 41.6 68.7 40.38Q71.54 39.16 74.42 37.62Q74.99 39.67 76.3 40.85Q77.6 42.03 79.69 42.52Q81.77 43 84.65 43H86.01V36.8H84.74Q83.23 36.8 81.94 36.7Q80.64 36.59 79.78 36.29Q78.91 35.99 78.67 35.41Q79.79 34.91 81.15 34.45Q82.52 33.98 83.77 33.86ZM88.77 43Q92.08 43 93.99 41.62Q95.9 40.23 96.71 37.85Q97.52 35.46 97.52 32.44Q97.52 30.56 97.27 28.5Q97.01 26.44 96.57 24.33L90.92 25.78Q91.3 27.56 91.66 29.39Q92.01 31.22 92.01 32.77Q92.01 34.53 91.32 35.66Q90.64 36.8 88.78 36.8H85.08V43ZM91.51 13.46 87.52 17.46 91.51 21.45 95.51 17.46ZM108.49 10.75H102.72V42.98H108.49ZM138.78 33.33Q138.78 34.66 137.73 35.43Q136.67 36.2 135 36.53Q133.32 36.86 131.4 36.86Q130.07 36.86 128.54 36.68Q127.02 36.5 125.59 36.16V42.35Q127.01 42.69 128.41 42.83Q129.8 42.98 131.75 42.98Q134.08 42.98 135.93 42.57Q137.78 42.16 139.24 41.36Q140.69 40.56 141.84 39.41Q142.65 40.49 143.57 41.3Q144.5 42.11 145.73 42.55Q146.97 43 148.73 43H149.7V36.8H148.73Q147.64 36.8 146.93 36.05Q146.21 35.31 145.62 33.97Q145.02 32.63 144.26 30.87L138.61 17.8L133.5 20.28L137.96 30.21Q138.25 30.87 138.51 31.81Q138.78 32.75 138.78 33.33ZM152.46 43Q155.77 43 157.69 41.62Q159.6 40.23 160.4 37.85Q161.21 35.46 161.21 32.44Q161.21 30.56 160.96 28.5Q160.7 26.44 160.26 24.33L154.61 25.78Q154.99 27.56 155.35 29.39Q155.7 31.22 155.7 32.77Q155.7 34.53 155.02 35.66Q154.33 36.8 152.48 36.8H148.78V43ZM155.2 13.46 151.21 17.46 155.2 21.45 159.2 17.46ZM178.51 43H179.15V36.8H178.25Q176.71 36.8 175.88 35.83Q175.06 34.87 174.64 33.29L173.32 28.14L167.58 30.03Q168.34 32.28 168.96 34.81Q169.57 37.35 169.57 39.42Q169.57 42.49 168.33 44.54Q167.08 46.59 164.69 47.86Q162.3 49.12 158.89 49.87L161 55.55Q165.08 54.76 167.98 52.9Q170.87 51.04 172.6 48.29Q174.32 45.53 174.87 42.1Q175.5 42.49 176.44 42.75Q177.38 43 178.51 43ZM178.22 36.8V43H179.86V36.8ZM188.44 13.67 184.64 17.46 188.44 21.29 192.25 17.46ZM180.65 13.67 176.88 17.46 180.65 21.29 184.49 17.46ZM182.92 43Q186.24 43 188.15 41.62Q190.06 40.23 190.87 37.85Q191.67 35.46 191.67 32.44Q191.67 30.56 191.42 28.5Q191.17 26.44 190.73 24.33L185.07 25.78Q185.45 27.56 185.81 29.39Q186.17 31.22 186.17 32.77Q186.17 34.53 185.48 35.66Q184.79 36.8 182.94 36.8H179.24V43Z"
+                  fill="#1D1B18"
+                ></path>
+                <g transform="translate(200.64 -1.2) scale(0.64)">
+                  <path
+                    d="M15.55 48.56C14.46 50.45 13.51 52.43 12.79 54.49C12.12 56.41 11.63 58.41 11.34 60.42C11.05 62.44 10.95 64.49 11.05 66.53C11.15 68.56 11.44 70.6 11.92 72.58C12.41 74.56 13.08 76.5 13.93 78.35C14.78 80.2 15.82 81.98 17 83.64C18.22 85.33 19.61 86.91 21.13 88.34C22.61 89.73 24.24 90.99 25.97 92.07C27.69 93.16 29.53 94.08 31.43 94.82C33.33 95.56 35.31 96.12 37.31 96.48C39.32 96.84 41.36 97.01 43.4 96.99C45.44 96.96 47.48 96.74 49.48 96.32C51.47 95.91 53.44 95.31 55.32 94.52C57.24 93.72 59.1 92.72 60.83 91.56C62.52 90.42 64.11 89.12 65.55 87.68C67 86.25 68.31 84.66 69.46 82.98C70.6 81.29 71.59 79.49 72.39 77.62C73.2 75.75 73.82 73.79 74.26 71.8C74.69 69.81 74.93 67.76 74.98 65.73C75.03 63.69 74.88 61.64 74.53 59.63C74.18 57.57 73.63 55.54 72.89 53.6C72.06 51.43 70.96 49.35 70.26 47.14C69.65 45.24 69.24 43.28 69.02 41.3C68.81 39.32 68.79 37.31 68.97 35.33C69.19 32.92 69.57 30.52 70.08 28.16C70.51 26.16 71.14 24.2 71.95 22.34C72.75 20.52 73.74 18.77 74.89 17.14C75.59 16.14 76.3 15.09 77.3 14.37C77.86 13.97 78.53 13.67 79.21 13.56C80 13.44 80.82 13.52 81.6 13.7C82.51 13.9 83.41 14.28 84.18 14.82C84.91 15.33 85.55 16 86.01 16.76C86.45 17.48 86.75 18.3 86.88 19.13C87.01 19.97 86.97 20.84 86.78 21.66C86.58 22.53 86.19 23.37 85.67 24.09C85.17 24.77 84.52 25.36 83.8 25.8C83.08 26.23 82.26 26.53 81.42 26.65C80.78 26.74 80.1 26.74 79.47 26.58C79.03 26.46 78.59 26.27 78.24 25.98C77.92 25.7 77.67 25.28 77.61 24.86C77.54 24.42 77.67 23.96 77.85 23.55C78.2 22.8 78.85 22.17 79 21.35C79.08 20.94 78.99 20.46 78.75 20.12C78.54 19.81 78.18 19.58 77.81 19.5C77.39 19.42 76.92 19.53 76.56 19.75C76.12 20.01 75.77 20.4 75.44 20.79C74.9 21.44 74.43 22.17 74.12 22.96C73.83 23.69 73.69 24.51 73.73 25.3C73.77 26.05 73.98 26.8 74.32 27.46C74.68 28.17 75.2 28.81 75.81 29.32C76.53 29.93 77.39 30.38 78.29 30.67C79.32 31 80.42 31.14 81.5 31.1C82.73 31.06 83.96 30.8 85.1 30.36C86.24 29.91 87.32 29.26 88.26 28.47C89.23 27.65 90.07 26.64 90.72 25.55C91.37 24.45 91.84 23.23 92.11 21.99C92.38 20.74 92.44 19.44 92.31 18.17C92.17 16.86 91.8 15.55 91.25 14.36C90.71 13.2 89.98 12.12 89.11 11.19C88.17 10.19 87.06 9.33 85.86 8.68C84.62 8 83.26 7.51 81.87 7.23C79.96 6.85 78 6.84 76.05 6.82C74.02 6.81 71.97 7.04 69.98 7.45C67.84 7.89 65.74 8.54 63.7 9.31C61.44 10.17 59.24 11.2 57.11 12.34C54.68 13.64 52.35 15.11 50 16.55C47.42 18.15 44.8 19.69 42.22 21.3C39.93 22.74 37.67 24.23 35.49 25.83C33.43 27.35 31.43 28.97 29.54 30.7C27.68 32.39 25.92 34.2 24.27 36.09C22.61 37.98 21.06 39.98 19.63 42.04C18.17 44.15 16.83 46.34 15.55 48.56ZM18.32 67.34C18.46 68.82 18.74 70.3 19.14 71.73C19.54 73.17 20.08 74.57 20.74 75.91C21.39 77.25 22.17 78.53 23.06 79.73C23.94 80.93 24.94 82.05 26.03 83.07C27.12 84.09 28.3 85.02 29.55 85.83C30.8 86.64 32.13 87.33 33.51 87.9C34.89 88.47 36.32 88.92 37.78 89.24C39.24 89.55 40.73 89.73 42.22 89.78C43.68 89.83 45.15 89.74 46.6 89.53C48.07 89.31 49.53 88.96 50.95 88.48C52.36 88.01 53.73 87.4 55.03 86.68C56.34 85.95 57.58 85.11 58.73 84.16C59.88 83.22 60.95 82.16 61.92 81.02C62.88 79.89 63.74 78.66 64.49 77.37C65.23 76.07 65.86 74.71 66.36 73.3C66.86 71.9 67.23 70.45 67.47 68.97C67.71 67.5 67.82 66 67.79 64.51C67.76 63.05 67.6 61.59 67.31 60.15C67.02 58.69 66.6 57.25 66.05 55.86C65.42 54.27 64.62 52.74 64.02 51.14C63.44 49.59 62.96 48 62.58 46.38C62.21 44.77 61.95 43.12 61.8 41.47C61.65 39.85 61.6 38.21 61.67 36.58C61.73 34.87 61.94 33.17 62.2 31.47C62.48 29.64 62.76 27.81 63.17 26.01C63.54 24.42 64.02 22.85 64.59 21.33C65 20.24 65.56 19.22 65.93 18.12C66.03 17.83 66.07 17.49 65.94 17.21C65.83 16.97 65.59 16.76 65.33 16.7C65.06 16.62 64.75 16.69 64.49 16.78C63.55 17.1 62.67 17.58 61.78 18.02C60.15 18.85 58.57 19.75 57.01 20.7C55.26 21.76 53.52 22.85 51.78 23.91C50.03 24.98 48.27 26.02 46.53 27.1C44.91 28.1 43.31 29.14 41.74 30.22C40.21 31.27 38.72 32.38 37.28 33.54C35.88 34.66 34.53 35.85 33.24 37.1C31.96 38.33 30.74 39.61 29.58 40.94C28.41 42.3 27.29 43.71 26.24 45.17C25.17 46.64 24.16 48.17 23.22 49.73C22.3 51.24 21.37 52.75 20.61 54.35C19.97 55.7 19.45 57.11 19.06 58.55C18.67 59.98 18.42 61.46 18.29 62.95C18.17 64.41 18.18 65.88 18.32 67.34Z"
+                    fill="#1E4F8A"
+                    fill-rule="evenodd"
+                  ></path>
+                  <path
+                    d="M43 55.9L46.69 59.59L51.91 59.59L51.91 64.81L55.6 68.5L51.91 72.19L51.91 77.41L46.69 77.41L43 81.1L39.31 77.41L34.09 77.41L34.09 72.19L30.4 68.5L34.09 64.81L34.09 59.59L39.31 59.59ZM47.76 37.92L52.36 42.52L47.76 47.12L43.16 42.52ZM53.97 29.12L56.87 32.02L53.97 34.92L51.07 32.02Z"
+                    fill="#A5382A"
+                  ></path>
+                </g></svg></span
+            ><button
+              style="
+                background: none;
+                border: 1px solid rgb(138, 132, 120);
+                color: rgb(29, 27, 24);
+                font-family: inherit;
+                font-size: 15px;
+                line-height: 24px;
+                min-height: 40px;
+                padding: 8px 8px;
+                border-radius: 6px;
+                white-space: nowrap;
+              "
+              type="button"
+            >
+              ویرایش: مد، فارسی ▾</button
+            ><span style="flex: 1 1 0%"></span
+            ><button
+              style="
+                background: none;
+                border: 1px solid transparent;
+                color: rgb(29, 27, 24);
+                font-family: inherit;
+                font-size: 15px;
+                line-height: 24px;
+                min-height: 40px;
+                padding: 8px 8px;
+                border-radius: 6px;
+                white-space: nowrap;
+              "
+              type="button"
+            >
+              زبان: فارسی</button
+            ><button
+              style="
+                background: none;
+                border: 1px solid transparent;
+                color: rgb(29, 27, 24);
+                font-family: inherit;
+                font-size: 15px;
+                line-height: 24px;
+                min-height: 40px;
+                padding: 8px 8px;
+                border-radius: 6px;
+                white-space: nowrap;
+              "
+              type="button"
+            >
+              نما: خودکار</button
+            ><button
+              style="
+                background: none;
+                border: 1px solid transparent;
+                color: rgb(29, 27, 24);
+                font-family: inherit;
+                font-size: 15px;
+                line-height: 24px;
+                min-height: 40px;
+                padding: 8px 8px;
+                border-radius: 6px;
+                white-space: nowrap;
+              "
+              type="button"
+            >
+              مینا راد ▾
+            </button>
+          </header>
+          <div
+            style="
+              display: flex;
+              flex-wrap: wrap;
+              flex: 1 1 0%;
+              align-items: stretch;
+            "
+          >
+            <nav
+              aria-label="بخش‌ها"
+              style="
+                flex: 1 0 184px;
+                box-sizing: border-box;
+                padding: 16px 12px;
+                background: rgb(241, 239, 233);
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+              "
+            >
+              <span
+                style="
+                  font-size: 13px;
+                  line-height: 20px;
+                  color: rgb(92, 87, 79);
+                  padding: 8px 12px 4px;
+                "
+                >بررسی</span
+              ><a
+                href="02-signals.html"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 12px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  line-height: 24px;
+                  text-decoration: none;
+                  color: rgb(29, 27, 24);
+                  background: none;
+                  font-weight: 400;
+                "
+                ><svg
+                  aria-hidden="true"
+                  focusable="false"
+                  height="24"
+                  style="flex: none"
+                  viewbox="0 0 24 24"
+                  width="24"
+                >
+                  <path
+                    d="M3 20h18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M4.8 12.2L6.6 14L4.8 15.8L3 14ZM10.4 8.5L13.1 11.2L10.4 13.9L7.7 11.2ZM17.4 3L21.6 7.2L17.4 11.4L13.2 7.2Z"
+                    fill="currentColor"
+                  ></path></svg
+                ><span>سیگنال‌ها</span></a
+              ><a
+                href="04-trends.html"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 12px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  line-height: 24px;
+                  text-decoration: none;
+                  color: rgb(29, 27, 24);
+                  background: none;
+                  font-weight: 400;
+                "
+                ><svg
+                  aria-hidden="true"
+                  focusable="false"
+                  height="24"
+                  style="flex: none"
+                  viewbox="0 0 24 24"
+                  width="24"
+                >
+                  <path
+                    d="M4 21c0-6 8-5 8-11M20 21c0-6-8-5-8-11M12 21V10"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M12 1.7L15.8 5.5L12 9.3L8.2 5.5Z"
+                    fill="currentColor"
+                  ></path></svg
+                ><span>روندها</span></a
+              ><a
+                href="06-concepts.html"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 12px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  line-height: 24px;
+                  text-decoration: none;
+                  color: rgb(29, 27, 24);
+                  background: none;
+                  font-weight: 400;
+                "
+                ><svg
+                  aria-hidden="true"
+                  focusable="false"
+                  height="24"
+                  style="flex: none"
+                  viewbox="0 0 24 24"
+                  width="24"
+                >
+                  <path
+                    d="M11 3H5a2 2 0 0 0-2 2v6l9.3 9.3a2 2 0 0 0 2.8 0l5.2-5.2a2 2 0 0 0 0-2.8z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M8.4 6L10.8 8.4L8.4 10.8L6 8.4Z"
+                    fill="currentColor"
+                  ></path></svg
+                ><span>مفهوم‌ها</span></a
+              ><a
+                aria-current="page"
+                href="07-watch-early-signs.html"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 12px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  line-height: 24px;
+                  text-decoration: none;
+                  color: rgb(30, 79, 138);
+                  background: rgb(227, 236, 246);
+                  font-weight: 600;
+                "
+                ><svg
+                  aria-hidden="true"
+                  focusable="false"
+                  height="24"
+                  style="flex: none"
+                  viewbox="0 0 24 24"
+                  width="24"
+                >
+                  <path
+                    d="M2 12c2.5-4.5 6-6.8 10-6.8S19.5 7.5 22 12c-2.5 4.5-6 6.8-10 6.8S4.5 16.5 2 12z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M12 8.6L15.4 12L12 15.4L8.6 12Z"
+                    fill="currentColor"
+                  ></path></svg
+                ><span>فهرست پایش</span></a
+              ><a
+                href="08-sources.html"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 12px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  line-height: 24px;
+                  text-decoration: none;
+                  color: rgb(29, 27, 24);
+                  background: none;
+                  font-weight: 400;
+                "
+                ><svg
+                  aria-hidden="true"
+                  focusable="false"
+                  height="24"
+                  style="flex: none"
+                  viewbox="0 0 24 24"
+                  width="24"
+                >
+                  <path
+                    d="M3 13h5l1.5 3h5l1.5-3h5M3 13v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5l-2.5-6M3 13l2.5-6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M12 3.3L15.2 6.5L12 9.7L8.8 6.5Z"
+                    fill="currentColor"
+                  ></path></svg
+                ><span>منبع‌ها</span></a
+              ><span
+                style="
+                  font-size: 13px;
+                  line-height: 20px;
+                  color: rgb(92, 87, 79);
+                  padding: 8px 12px 4px;
+                "
+                >مشتری</span
+              ><a
+                href="09-directions.html"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 12px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  line-height: 24px;
+                  text-decoration: none;
+                  color: rgb(29, 27, 24);
+                  background: none;
+                  font-weight: 400;
+                "
+                ><svg
+                  aria-hidden="true"
+                  focusable="false"
+                  height="24"
+                  style="flex: none"
+                  viewbox="0 0 24 24"
+                  width="24"
+                >
+                  <path
+                    d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M16.5 7.5L13.8 13.8L7.5 16.5L10.2 10.2Z"
+                    fill="currentColor"
+                  ></path></svg
+                ><span>جهت‌های طراحی</span></a
+              ><a
+                href="10-reports.html"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 12px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  line-height: 24px;
+                  text-decoration: none;
+                  color: rgb(29, 27, 24);
+                  background: none;
+                  font-weight: 400;
+                "
+                ><svg
+                  aria-hidden="true"
+                  focusable="false"
+                  height="24"
+                  style="flex: none"
+                  viewbox="0 0 24 24"
+                  width="24"
+                >
+                  <path
+                    d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM9 17h6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M12 8.4L14.8 11.2L12 14L9.2 11.2Z"
+                    fill="currentColor"
+                  ></path></svg
+                ><span>گزارش‌ها</span></a
+              ><span
+                style="
+                  font-size: 13px;
+                  line-height: 20px;
+                  color: rgb(92, 87, 79);
+                  padding: 8px 12px 4px;
+                "
+                >فضای کاری</span
+              ><a
+                href="13-settings-profile.html"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 12px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  line-height: 24px;
+                  text-decoration: none;
+                  color: rgb(29, 27, 24);
+                  background: none;
+                  font-weight: 400;
+                "
+                ><svg
+                  aria-hidden="true"
+                  focusable="false"
+                  height="24"
+                  style="flex: none"
+                  viewbox="0 0 24 24"
+                  width="24"
+                >
+                  <path
+                    d="M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2zM14 10h4M14 14h4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M8.5 9L11.5 12L8.5 15L5.5 12Z"
+                    fill="currentColor"
+                  ></path></svg
+                ><span>نمایه</span></a
+              ><a
+                href="13-settings-files.html"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 12px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  line-height: 24px;
+                  text-decoration: none;
+                  color: rgb(29, 27, 24);
+                  background: none;
+                  font-weight: 400;
+                "
+                ><svg
+                  aria-hidden="true"
+                  focusable="false"
+                  height="24"
+                  style="flex: none"
+                  viewbox="0 0 24 24"
+                  width="24"
+                >
+                  <path
+                    d="M3 18V6a2 2 0 0 1 2-2h4l2.5 3H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M12 10.7L14.8 13.5L12 16.3L9.2 13.5Z"
+                    fill="currentColor"
+                  ></path></svg
+                ><span>پرونده‌ها</span></a
+              ><a
+                href="13-settings-people.html"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 12px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  line-height: 24px;
+                  text-decoration: none;
+                  color: rgb(29, 27, 24);
+                  background: none;
+                  font-weight: 400;
+                "
+                ><svg
+                  aria-hidden="true"
+                  focusable="false"
+                  height="24"
+                  style="flex: none"
+                  viewbox="0 0 24 24"
+                  width="24"
+                >
+                  <path
+                    d="M3 20a6 6 0 0 1 12 0M17 14.3A6 6 0 0 1 21 20M16 5.2a3 3 0 0 1 0 5.6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M9 4.2L12.8 8L9 11.8L5.2 8Z"
+                    fill="currentColor"
+                  ></path></svg
+                ><span>افراد</span></a
+              ><a
+                href="13-settings-data.html"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  min-height: 40px;
+                  box-sizing: border-box;
+                  padding: 8px 12px;
+                  border-radius: 6px;
+                  font-size: 15px;
+                  line-height: 24px;
+                  text-decoration: none;
+                  color: rgb(29, 27, 24);
+                  background: none;
+                  font-weight: 400;
+                "
+                ><svg
+                  aria-hidden="true"
+                  focusable="false"
+                  height="24"
+                  style="flex: none"
+                  viewbox="0 0 24 24"
+                  width="24"
+                >
+                  <path
+                    d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  ></path>
+                  <path
+                    d="M12 11.9L14.8 14.7L12 17.5L9.2 14.7Z"
+                    fill="currentColor"
+                  ></path></svg
+                ><span>داده‌ها</span></a
+              >
+            </nav>
+            <main
+              style="
+                flex: 999 1 560px;
+                min-width: 0px;
+                box-sizing: border-box;
+                padding: 24px 32px 32px;
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+              "
+            >
+              <h1
+                style="
+                  margin: 0px;
+                  font-size: 24px;
+                  line-height: 36px;
+                  font-weight: 700;
+                "
+              >
+                فهرست پایش
+              </h1>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: 4px;
+                  border-bottom: 1px solid rgb(217, 213, 203);
+                "
+              >
+                <a
+                  href="07-watch-early-signs.html"
+                  style="
+                    padding: 8px 12px;
+                    min-height: 40px;
+                    box-sizing: border-box;
+                    font-size: 15px;
+                    line-height: 24px;
+                    text-decoration: none;
+                    border-width: 0px 0px 2px;
+                    border-style: none none solid;
+                    border-color: currentcolor currentcolor transparent;
+                    border-image: none;
+                    background: none;
+                    font-family: inherit;
+                    color: rgb(92, 87, 79);
+                    font-weight: 400;
+                  "
+                  >نشانه‌های زودهنگام</a
+                ><a
+                  aria-current="page"
+                  href="07-watch-sudden-jumps.html"
+                  style="
+                    padding: 8px 12px;
+                    min-height: 40px;
+                    box-sizing: border-box;
+                    font-size: 15px;
+                    line-height: 24px;
+                    text-decoration: none;
+                    border-width: 0px 0px 2px;
+                    border-style: none none solid;
+                    border-color: currentcolor currentcolor rgb(30, 79, 138);
+                    border-image: none;
+                    background: none;
+                    font-family: inherit;
+                    color: rgb(30, 79, 138);
+                    font-weight: 600;
+                  "
+                  >جهش‌های ناگهانی</a
+                >
+              </div>
+              <div
+                style="
+                  background: rgb(251, 240, 214);
+                  border: 1px solid rgb(122, 82, 0);
+                  border-radius: 10px;
+                  padding: 12px 16px;
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 8px 16px;
+                  font-size: 15px;
+                  line-height: 24px;
+                "
+              >
+                <strong style="color: rgb(122, 82, 0); font-weight: 600"
+                  >توجه</strong
+                ><span style="flex: 1 1 280px"
+                  >ثابت نشده است. این‌ها را روند ننامید.</span
+                >
+              </div>
+              <p style="margin: 0px; font-size: 15px; line-height: 24px">
+                در چهار هفته‌ی گذشته ناگهان بالا رفته‌اند و ممکن است زود بگذرند.
+              </p>
+              <div style="overflow-x: auto">
+                <table
+                  class="t"
+                  style="
+                    width: 100%;
+                    min-width: 820px;
+                    background: rgb(255, 255, 255);
+                    border: 1px solid rgb(217, 213, 203);
+                    border-radius: 10px;
+                  "
+                >
+                  <thead>
+                    <tr>
+                      <th scope="col" style="width: 22%">مفهوم</th>
+                      <th scope="col" style="width: 19%">حوزه</th>
+                      <th scope="col" style="width: 16%">جهش ۴ هفته</th>
+                      <th scope="col" style="width: 18%">منبع‌ها</th>
+                      <th scope="col" style="width: 14%">۱۰۴ هفته</th>
+                      <th scope="col" style="width: 11%">پیگیری</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">کلاه لبه‌دار</th>
+                      <td>مد خیابانی</td>
+                      <td>↑ افزایشی ۳٫۱ برابر</td>
+                      <td>شبکه‌ی الف</td>
+                      <td>
+                        <svg
+                          aria-label="نمودار کوچک ۱۰۴ هفته، افزایشی"
+                          height="32"
+                          role="img"
+                          style="flex: 0 0 auto; display: block"
+                          viewbox="0 0 120 32"
+                          width="120"
+                        >
+                          <path
+                            d="M117.0 15.3 L115.9 15.9 L114.8 16.4 L113.7 14.5 L112.6 15.4 L111.5 15.0 L110.4 14.2 L109.3 13.2 L108.1 11.8 L107.0 13.1 L105.9 11.2 L104.8 11.1 L103.7 13.3 L102.6 13.9 L101.5 13.7 L100.4 11.7 L99.3 12.7 L98.2 12.1 L97.1 12.3 L96.0 13.5 L94.9 14.2 L93.8 15.8 L92.7 16.2 L91.5 14.2 L90.4 14.7 L89.3 14.5 L88.2 14.9 L87.1 14.5 L86.0 14.3 L84.9 13.3 L83.8 15.2 L82.7 13.7 L81.6 13.8 L80.5 11.8 L79.4 11.2 L78.3 12.8 L77.2 13.1 L76.0 12.4 L74.9 12.0 L73.8 10.4 L72.7 11.6 L71.6 10.5 L70.5 12.2 L69.4 11.7 L68.3 13.0 L67.2 11.8 L66.1 12.4 L65.0 11.5 L63.9 11.4 L62.8 12.8 L61.7 14.2 L60.6 11.4 L59.4 11.1 L58.3 12.3 L57.2 11.8 L56.1 9.9 L55.0 11.6 L53.9 11.0 L52.8 8.9 L51.7 8.3 L50.6 7.7 L49.5 6.7 L48.4 7.6 L47.3 7.7 L46.2 8.3 L45.1 8.3 L44.0 7.7 L42.8 7.7 L41.7 6.7 L40.6 7.5 L39.5 8.3 L38.4 9.2 L37.3 8.7 L36.2 10.0 L35.1 8.7 L34.0 9.5 L32.9 9.4 L31.8 10.5 L30.7 9.9 L29.6 8.9 L28.5 7.6 L27.3 8.8 L26.2 9.1 L25.1 7.2 L24.0 9.0 L22.9 7.6 L21.8 8.5 L20.7 6.0 L19.6 7.0 L18.5 6.3 L17.4 4.5 L16.3 5.3 L15.2 8.1 L14.1 6.7 L13.0 8.9 L11.9 5.9 L10.7 7.8 L9.6 6.9 L8.5 9.6 L7.4 7.9 L6.3 10.7 L5.2 8.2 L4.1 10.1 L3.0 11.2"
+                            fill="none"
+                            stroke="#1E4F8A"
+                            stroke-width="1.5"
+                          ></path>
+                          <circle
+                            cx="3.0"
+                            cy="11.2"
+                            fill="#1E4F8A"
+                            r="2.5"
+                          ></circle>
+                        </svg>
+                      </td>
+                      <td>
+                        <button
+                          aria-pressed="false"
+                          style="
+                            background: rgb(255, 255, 255);
+                            color: rgb(29, 27, 24);
+                            border: 1px solid rgb(138, 132, 120);
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 8px;
+                            min-height: 40px;
+                            box-sizing: border-box;
+                            padding: 8px 16px;
+                            border-radius: 6px;
+                            font-family: inherit;
+                            font-size: 15px;
+                            line-height: 24px;
+                            font-weight: 400;
+                            text-decoration: none;
+                            white-space: nowrap;
+                          "
+                          type="button"
+                        >
+                          <span>پیگیری</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">رنگ اناری</th>
+                      <td>رویداد و آیین</td>
+                      <td>↑ افزایشی ۲٫۴ برابر</td>
+                      <td>شبکه‌ی الف، شبکه‌ی ب</td>
+                      <td>
+                        <svg
+                          aria-label="نمودار کوچک ۱۰۴ هفته، افزایشی"
+                          height="32"
+                          role="img"
+                          style="flex: 0 0 auto; display: block"
+                          viewbox="0 0 120 32"
+                          width="120"
+                        >
+                          <path
+                            d="M117.0 13.6 L115.9 13.0 L114.8 11.6 L113.7 10.2 L112.6 11.8 L111.5 11.6 L110.4 10.9 L109.3 8.8 L108.1 11.0 L107.0 8.8 L105.9 9.3 L104.8 11.4 L103.7 10.2 L102.6 10.9 L101.5 11.4 L100.4 9.8 L99.3 13.2 L98.2 13.8 L97.1 11.2 L96.0 13.1 L94.9 13.8 L93.8 13.5 L92.7 13.3 L91.5 11.3 L90.4 13.4 L89.3 13.1 L88.2 11.5 L87.1 11.2 L86.0 9.4 L84.9 9.3 L83.8 10.6 L82.7 10.8 L81.6 8.2 L80.5 7.5 L79.4 11.0 L78.3 8.3 L77.2 8.0 L76.0 9.0 L74.9 10.8 L73.8 9.0 L72.7 9.6 L71.6 11.9 L70.5 10.7 L69.4 12.4 L68.3 13.2 L67.2 12.4 L66.1 12.4 L65.0 12.2 L63.9 11.2 L62.8 10.3 L61.7 9.5 L60.6 8.9 L59.4 8.3 L58.3 8.5 L57.2 9.7 L56.1 9.7 L55.0 7.5 L53.9 7.4 L52.8 6.5 L51.7 8.7 L50.6 8.2 L49.5 5.1 L48.4 6.6 L47.3 6.4 L46.2 9.2 L45.1 8.3 L44.0 6.7 L42.8 8.2 L41.7 7.3 L40.6 10.6 L39.5 9.9 L38.4 8.9 L37.3 10.2 L36.2 9.0 L35.1 9.6 L34.0 11.0 L32.9 10.8 L31.8 7.0 L30.7 9.9 L29.6 9.1 L28.5 8.0 L27.3 6.0 L26.2 5.0 L25.1 6.3 L24.0 5.9 L22.9 4.5 L21.8 6.8 L20.7 6.5 L19.6 5.7 L18.5 5.9 L17.4 8.8 L16.3 8.9 L15.2 9.2 L14.1 7.4 L13.0 8.0 L11.9 7.3 L10.7 8.4 L9.6 10.5 L8.5 8.7 L7.4 7.9 L6.3 10.1 L5.2 11.1 L4.1 9.4 L3.0 9.4"
+                            fill="none"
+                            stroke="#1E4F8A"
+                            stroke-width="1.5"
+                          ></path>
+                          <circle
+                            cx="3.0"
+                            cy="9.4"
+                            fill="#1E4F8A"
+                            r="2.5"
+                          ></circle>
+                        </svg>
+                      </td>
+                      <td>
+                        <button
+                          aria-pressed="false"
+                          style="
+                            background: rgb(255, 255, 255);
+                            color: rgb(29, 27, 24);
+                            border: 1px solid rgb(138, 132, 120);
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 8px;
+                            min-height: 40px;
+                            box-sizing: border-box;
+                            padding: 8px 16px;
+                            border-radius: 6px;
+                            font-family: inherit;
+                            font-size: 15px;
+                            line-height: 24px;
+                            font-weight: 400;
+                            text-decoration: none;
+                            white-space: nowrap;
+                          "
+                          type="button"
+                        >
+                          <span>پیگیری</span>
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row">سریال تاریخی</th>
+                      <td>فیلم و سریال</td>
+                      <td>↑ افزایشی ۲٫۲ برابر</td>
+                      <td>ویکی‌پدیای فارسی</td>
+                      <td>
+                        <svg
+                          aria-label="نمودار کوچک ۱۰۴ هفته، افزایشی"
+                          height="32"
+                          role="img"
+                          style="flex: 0 0 auto; display: block"
+                          viewbox="0 0 120 32"
+                          width="120"
+                        >
+                          <path
+                            d="M117.0 13.6 L115.9 12.9 L114.8 12.4 L113.7 10.3 L112.6 11.6 L111.5 10.9 L110.4 13.1 L109.3 11.9 L108.1 11.1 L107.0 12.5 L105.9 11.5 L104.8 12.1 L103.7 14.0 L102.6 15.4 L101.5 13.5 L100.4 15.5 L99.3 15.9 L98.2 13.9 L97.1 13.5 L96.0 13.4 L94.9 12.8 L93.8 14.7 L92.7 14.7 L91.5 14.2 L90.4 11.2 L89.3 13.5 L88.2 13.0 L87.1 13.2 L86.0 12.9 L84.9 12.8 L83.8 11.6 L82.7 12.3 L81.6 11.9 L80.5 10.0 L79.4 12.8 L78.3 10.9 L77.2 11.5 L76.0 12.4 L74.9 12.6 L73.8 12.3 L72.7 13.1 L71.6 14.2 L70.5 14.0 L69.4 14.1 L68.3 13.5 L67.2 11.4 L66.1 12.8 L65.0 13.5 L63.9 11.7 L62.8 10.0 L61.7 10.7 L60.6 9.2 L59.4 11.0 L58.3 10.7 L57.2 8.1 L56.1 10.2 L55.0 9.1 L53.9 8.7 L52.8 9.5 L51.7 10.3 L50.6 10.6 L49.5 7.3 L48.4 8.7 L47.3 8.1 L46.2 10.1 L45.1 8.7 L44.0 9.3 L42.8 10.3 L41.7 10.7 L40.6 10.6 L39.5 11.5 L38.4 10.7 L37.3 9.1 L36.2 10.5 L35.1 7.6 L34.0 8.4 L32.9 7.5 L31.8 6.1 L30.7 6.4 L29.6 8.2 L28.5 7.5 L27.3 8.5 L26.2 8.4 L25.1 4.5 L24.0 6.3 L22.9 5.1 L21.8 6.2 L20.7 8.6 L19.6 6.5 L18.5 7.1 L17.4 9.3 L16.3 11.1 L15.2 10.5 L14.1 11.2 L13.0 10.6 L11.9 11.6 L10.7 9.1 L9.6 7.9 L8.5 10.4 L7.4 7.8 L6.3 8.1 L5.2 8.0 L4.1 5.8 L3.0 7.5"
+                            fill="none"
+                            stroke="#1E4F8A"
+                            stroke-width="1.5"
+                          ></path>
+                          <circle
+                            cx="3.0"
+                            cy="7.5"
+                            fill="#1E4F8A"
+                            r="2.5"
+                          ></circle>
+                        </svg>
+                      </td>
+                      <td>
+                        <button
+                          aria-pressed="false"
+                          style="
+                            background: rgb(255, 255, 255);
+                            color: rgb(29, 27, 24);
+                            border: 1px solid rgb(138, 132, 120);
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 8px;
+                            min-height: 40px;
+                            box-sizing: border-box;
+                            padding: 8px 16px;
+                            border-radius: 6px;
+                            font-family: inherit;
+                            font-size: 15px;
+                            line-height: 24px;
+                            font-weight: 400;
+                            text-decoration: none;
+                            white-space: nowrap;
+                          "
+                          type="button"
+                        >
+                          <span>پیگیری</span>
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </main>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="proto/flows.js"></script>
+    <script src="proto/proto.js"></script>
+  </body>
+</html>

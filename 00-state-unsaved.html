@@ -1,0 +1,220 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+  <head>
+    <!-- Wireframe, issue #141. Synthetic data only. See README.md in this folder. -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <meta charset="utf-8" />
+    <title>چیزهای ماندگار – روندها</title>
+
+    <style>
+      body {
+        margin: 0;
+      }
+      a {
+        color: #1e4f8a;
+      }
+      a:hover {
+        color: #1d1b18;
+      }
+      :focus-visible {
+        outline: 2px solid #1e4f8a;
+        outline-offset: 2px;
+      }
+      .t {
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: clip;
+        font-variant-numeric: tabular-nums;
+      }
+      .t th,
+      .t td {
+        text-align: start;
+        vertical-align: middle;
+        padding: 8px 12px;
+        font-size: 15px;
+        line-height: 24px;
+        font-weight: 400;
+        border-bottom: 1px solid #d9d5cb;
+      }
+      .t thead th {
+        font-size: 13px;
+        line-height: 20px;
+        color: #5c574f;
+        background: #f1efe9;
+        font-weight: 600;
+      }
+      .t tbody th {
+        font-weight: 600;
+      }
+      .t tbody tr:last-child > * {
+        border-bottom: 0;
+      }
+
+      /* Targets: at least 40 px, 32 px in dense tables (design system). Links inside sentences are exempt. */
+      :where(
+        a[href]:not(:where(p, li, blockquote, dd, .reading) a),
+        button,
+        summary
+      ) {
+        min-height: 40px;
+        box-sizing: border-box;
+      }
+      :where(a[href]:not(:where(p, li, blockquote, dd, .reading) a), summary) {
+        display: inline-flex;
+        align-items: center;
+      }
+      :where(label:has(input[type="checkbox"], input[type="radio"])) {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+      }
+      :where(td, th) :where(a[href], button, label:has(input)) {
+        min-height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="dc-root">
+      <div class="sc-host" data-sc-name="StateUnsaved">
+        <div
+          dir="rtl"
+          lang="fa"
+          style="
+            min-height: 320px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            background: rgb(251, 250, 247);
+            color: rgb(29, 27, 24);
+            font-family: Vazirmatn, system-ui, sans-serif;
+            font-size: 15px;
+            line-height: 24px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 16px;
+              padding: 24px 32px;
+            "
+          >
+            <div
+              style="
+                background: rgb(227, 236, 246);
+                border: 1px solid rgb(30, 79, 138);
+                border-radius: 10px;
+                padding: 12px 16px;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px 16px;
+                font-size: 15px;
+                line-height: 24px;
+              "
+            >
+              <strong style="color: rgb(30, 79, 138); font-weight: 600"
+                >آگاهی</strong
+              ><span style="flex: 1 1 280px"
+                >متنی از امروز ساعت ۱۴:۲۰ ذخیره نشده است.</span
+              >
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  align-items: center;
+                  gap: 8px;
+                "
+              >
+                <button
+                  style="
+                    background: rgb(255, 255, 255);
+                    color: rgb(29, 27, 24);
+                    border: 1px solid rgb(138, 132, 120);
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    box-sizing: border-box;
+                    border-radius: 6px;
+                    font-family: inherit;
+                    font-size: 15px;
+                    line-height: 24px;
+                    font-weight: 400;
+                    text-decoration: none;
+                    white-space: nowrap;
+                    min-height: 40px;
+                    padding: 4px 12px;
+                  "
+                  type="button"
+                >
+                  <span>برگرداندن متن</span></button
+                ><button
+                  style="
+                    background: none;
+                    color: rgb(30, 79, 138);
+                    border: 1px solid transparent;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 8px;
+                    box-sizing: border-box;
+                    border-radius: 6px;
+                    font-family: inherit;
+                    font-size: 15px;
+                    line-height: 24px;
+                    font-weight: 400;
+                    text-decoration: none;
+                    white-space: nowrap;
+                    min-height: 40px;
+                    padding: 4px 12px;
+                  "
+                  type="button"
+                >
+                  <span>دور انداختن</span>
+                </button>
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+                min-width: 0px;
+              "
+            >
+              <label
+                for="f94"
+                style="font-size: 15px; line-height: 24px; font-weight: 600"
+                >جمله</label
+              ><textarea
+                id="f94"
+                rows="2"
+                style="
+                  width: 100%;
+                  box-sizing: border-box;
+                  font-family: inherit;
+                  font-size: 15px;
+                  line-height: 24px;
+                  color: rgb(29, 27, 24);
+                  background: rgb(255, 255, 255);
+                  border: 1px solid rgb(138, 132, 120);
+                  border-radius: 6px;
+                  padding: 8px 12px;
+                  resize: vertical;
+                "
+              >
+در میان جوانان شهرنشین، «هر هفته مدل تازه» جای خود را به</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="proto/flows.js"></script>
+    <script src="proto/proto.js"></script>
+  </body>
+</html>

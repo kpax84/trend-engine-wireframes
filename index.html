@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وایرفریم‌های ترند انجین</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBFAF7,#171614);--raised:light-dark(#FFFFFF,#201F1C);--ink:light-dark(#1D1B18,#EEEBE4);--muted:light-dark(#5C574F,#B3ADA2);--line:light-dark(#D9D5CB,#3A3833);--soft:light-dark(#F1EFE9,#26241F);--accent:light-dark(#1E4F8A,#8DB8EC);--accent-soft:light-dark(#E3ECF6,#1E3049)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+header{padding:20px 24px 12px;border-bottom:1px solid var(--line);background:var(--raised)}
+h1{margin:0;font-size:24px;line-height:1.3}
+header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.wrap{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);min-height:calc(100vh - 82px)}
+nav{border-inline-end:1px solid var(--line);background:var(--soft);padding:12px;overflow:auto;max-height:calc(100vh - 82px);position:sticky;top:0}
+nav h2{font-size:13px;color:var(--muted);font-weight:600;margin:14px 8px 4px}
+nav button{display:block;width:100%;text-align:start;font:inherit;color:var(--ink);background:none;border:0;border-radius:6px;padding:8px 10px;min-height:40px;cursor:pointer}
+nav button:hover{background:var(--accent-soft)}
+nav button[aria-current=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav small{display:block;color:var(--muted);font-size:12px;font-weight:400;direction:ltr;text-align:end}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{padding:16px;overflow:auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.bar strong{font-size:17px}
+.bar a{color:var(--accent)}
+.frame{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+iframe{display:block;border:0;width:100%;height:calc(100vh - 150px);min-height:700px;margin-inline:auto}
+.frame[data-w="1280"] iframe{width:1280px}.frame[data-w="390"] iframe{width:390px}
+.widths{display:flex;gap:4px}.widths button{font:inherit;font-size:14px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-height:40px;cursor:pointer}.widths button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}nav{border-inline-end:0;border-bottom:1px solid var(--line);max-height:40vh;position:static}}
+</style>
+</head>
+<body>
+<header>
+<h1>وایرفریم‌های ترند انجین</h1>
+<p>نمونه‌ی کلیک‌پذیر محصول. داده‌ها ساختگی‌اند. از فهرست یک صفحه را باز کنید و روی هر چیزی کلیک کنید.</p>
+</header>
+<div class="wrap">
+<nav id="list" aria-label="صفحه‌ها"></nav>
+<main>
+<div class="bar"><strong id="name"></strong><div class="widths" role="group" aria-label="پهنای نمایش"><button type="button" data-w="fit" aria-pressed="true">اندازه‌ی پنجره</button><button type="button" data-w="1280" aria-pressed="false">رایانه</button><button type="button" data-w="390" aria-pressed="false">تلفن</button></div><a id="open" href="#" target="_blank" rel="noopener">باز کردن در برگه‌ی تازه</a></div>
+<div class="frame" id="frame" data-w="fit"><iframe id="view" title="وایرفریم"></iframe></div>
+</main>
+</div>
+<script>
+{
+const groups=[["حالت‌های مشترک", [["00-state-conflict.html", "چیزهای ماندگار – روندها", "state-conflict"], ["00-state-error.html", "سیگنال‌ها", "state-error"], ["00-state-keys.html", "کلیدها – سیگنال‌ها", "state-keys"], ["00-state-loading.html", "سیگنال‌ها", "state-loading"], ["00-state-unsaved.html", "چیزهای ماندگار – روندها", "state-unsaved"]]], ["۱. ورود · H1", [["01-backup-codes.html", "کدهای پشتیبان – ورود", "backup-codes"], ["01-second-factor.html", "مرحله‌ی دوم – ورود", "second-factor"], ["01-sign-in-link-expired.html", "پیوند منقضی – ورود", "sign-in-link-expired"], ["01-sign-in-link-sent.html", "پیوند فرستاده شد – ورود", "sign-in-link-sent"], ["01-sign-in.html", "ورود", "sign-in"]]], ["۲. سیگنال‌ها · J1", [["02-signals-dark.html", "سیگنال‌ها", "signals-dark"], ["02-signals-empty.html", "سیگنال‌ها", "signals-empty"], ["02-signals-high-contrast.html", "سیگنال‌ها", "signals-high-contrast"], ["02-signals.html", "سیگنال‌ها", "signals"]]], ["۳. سیگنال · J2", [["03-signal-accepted.html", "سوزن‌دوزی – سیگنال‌ها", "signal-accepted"], ["03-signal-low-confidence.html", "کفش چرمی دست‌دوز – سیگنال‌ها", "signal-low-confidence"], ["03-signal-merge.html", "ادغام، تعمیر نمایان – سیگنال‌ها", "signal-merge"], ["03-signal-reject.html", "رد کردن، تعمیر نمایان – سیگنال‌ها", "signal-reject"], ["03-signal.html", "تعمیر نمایان – سیگنال‌ها", "signal"]]], ["۴. روندها · J4", [["04-trend-new.html", "روند تازه – روندها", "trend-new"], ["04-trends-empty.html", "روندها", "trends-empty"], ["04-trends.html", "روندها", "trends"]]], ["۵. ویرایشگر روند · J4", [["05-trend-editor.html", "چیزهای ماندگار – روندها", "trend-editor"]]], ["۶. مفهوم‌ها · J3", [["06-concept-active.html", "چاپ دستی باتیک – مفهوم‌ها", "concept-active"], ["06-concept-approve-with-reason.html", "گیوه – مفهوم‌ها", "concept-approve-with-reason"], ["06-concept-check-complete.html", "چاپ دستی باتیک – مفهوم‌ها", "concept-check-complete"], ["06-concept-check.html", "گیوه – مفهوم‌ها", "concept-check"], ["06-concept-edit-words.html", "ویرایش واژه‌های چاپ دستی باتیک – مفهوم‌ها", "concept-edit-words"], ["06-concept-merge.html", "ادغام چاپ دستی باتیک – مفهوم‌ها", "concept-merge"], ["06-concept-pause.html", "متوقف کردن چاپ دستی باتیک – مفهوم‌ها", "concept-pause"], ["06-concept-paused.html", "چاپ دستی باتیک، متوقف – مفهوم‌ها", "concept-paused"], ["06-concept-words-pending.html", "تغییر واژه‌ها در انتظار – چاپ دستی باتیک", "concept-words-pending"], ["06-concepts-active.html", "فعال – مفهوم‌ها", "concepts-active"], ["06-concepts-paused.html", "متوقف – مفهوم‌ها", "concepts-paused"], ["06-concepts.html", "مفهوم‌ها", "concepts"]]], ["۷. فهرست پایش · J3", [["07-watch-early-signs.html", "نشانه‌های زودهنگام – فهرست پایش", "watch-early-signs"], ["07-watch-sudden-jumps.html", "جهش‌های ناگهانی – فهرست پایش", "watch-sudden-jumps"]]], ["۸. منبع‌ها · J5", [["08-sources-operator.html", "منبع‌ها", "sources-operator"], ["08-sources.html", "منبع‌ها", "sources"]]], ["۹. جهت‌های طراحی · K4", [["09-direction-limits.html", "شال با بته‌جقه‌ی دست‌دوز – جهت‌های طراحی", "direction-limits"], ["09-direction.html", "کتی که پس از پنج سال زیباتر است – جهت‌های طراحی", "direction"], ["09-directions.html", "جهت‌های طراحی", "directions"]]], ["۱۰. گزارش‌ها · L4", [["10-report-building.html", "برند نمونه، دی ۱۴۰۵ – گزارش‌ها", "report-building"], ["10-report-new.html", "گزارش تازه – گزارش‌ها", "report-new"], ["10-reports.html", "گزارش‌ها", "reports"]]], ["۱۱. ویرایشگر گزارش · L4", [["11-report-claim-failed.html", "برند نمونه، دی ۱۴۰۵ – گزارش‌ها", "report-claim-failed"], ["11-report-editor.html", "برند نمونه، دی ۱۴۰۵ – گزارش‌ها", "report-editor"], ["11-report-publish.html", "انتشار نسخه‌ی ۲، برند نمونه، آذر ۱۴۰۵ – گزارش‌ها", "report-publish"]]], ["۱۲. خواندن گزارش · L5، L7", [["12-report-correcting.html", "در حال اصلاح، برند نمونه، آذر ۱۴۰۵ – گزارش‌ها", "report-correcting"], ["12-report-error.html", "گزارش خطا، برند نمونه، آذر ۱۴۰۵ – گزارش‌ها", "report-error"], ["12-report-feedback.html", "برند نمونه، آذر ۱۴۰۵ – گزارش‌ها", "report-feedback"], ["12-report-old-version.html", "نسخه‌ی ۱، برند نمونه، آذر ۱۴۰۵ – گزارش‌ها", "report-old-version"], ["12-report-trial.html", "آزمایشی، استودیوی نمونه، آذر ۱۴۰۵ – گزارش‌ها", "report-trial"], ["12-report-withdraw.html", "پس گرفتن نسخه‌ی ۲، برند نمونه، آذر ۱۴۰۵ – گزارش‌ها", "report-withdraw"], ["12-report-withdrawn.html", "پس گرفته شد، برند نمونه، آذر ۱۴۰۵ – گزارش‌ها", "report-withdrawn"], ["12-report.html", "برند نمونه، آذر ۱۴۰۵ – گزارش‌ها", "report"]]], ["۱۳. فضای کاری · K1، K2، H2، M1", [["13-settings-data-delete.html", "حذف فضای کاری – داده‌ها", "settings-data-delete"], ["13-settings-data.html", "داده‌ها", "settings-data"], ["13-settings-files-upload.html", "بارگذاری پرونده – پرونده‌ها", "settings-files-upload"], ["13-settings-files.html", "پرونده‌ها", "settings-files"], ["13-settings-people-invite.html", "دعوت – افراد", "settings-people-invite"], ["13-settings-people.html", "افراد", "settings-people"], ["13-settings-profile.html", "نمایه", "settings-profile"]]], ["۱۴. راهبری · J5، H2", [["14-edition-people.html", "مد، فارسی – تحلیلگران ویرایش", "edition-people"], ["14-jobs.html", "کارها", "jobs"], ["14-workspace-new.html", "فضای کاری تازه – فضاهای کاری", "workspace-new"], ["14-workspaces.html", "فضاهای کاری", "workspaces"]]], ["۱۵. صفحه‌ی همگانی · M3", [["15-public.html", "منبع‌ها و تماس", "public"]]]];
+const list=document.getElementById('list'),view=document.getElementById('view'),nm=document.getElementById('name'),op=document.getElementById('open');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+list.innerHTML=groups.map(([g,items])=>'<h2>'+esc(g)+'</h2>'+items.map(([f,t,s])=>'<button type="button" data-f="'+esc(f)+'">'+esc(t)+(s?'<small>'+esc(s)+'</small>':'')+'</button>').join('')).join('');
+const show=f=>{const b=list.querySelector('[data-f="'+f+'"]');if(!b)return;list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x===b?'true':'false'));view.src=f;op.href=f;nm.textContent=b.firstChild.textContent;};
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.f);});
+addEventListener('message',e=>{if(e.source!==view.contentWindow||!e.data||typeof e.data.teBoard!=='string')return;const f=e.data.teBoard+'.html',b=list.querySelector('[data-f="'+f+'"]');if(!b)return;list.querySelectorAll('button').forEach(x=>x.setAttribute('aria-current',x===b?'true':'false'));nm.textContent=b.firstChild.textContent;op.href=f;history.replaceState(null,'','#'+e.data.teBoard);b.scrollIntoView({block:'nearest'});});
+addEventListener('hashchange',()=>show(location.hash.slice(1)+'.html'));
+document.querySelector('.widths').addEventListener('click',e=>{const w=e.target.closest('button');if(!w)return;document.getElementById('frame').dataset.w=w.dataset.w;document.querySelectorAll('.widths button').forEach(x=>x.setAttribute('aria-pressed',x===w?'true':'false'));});
+show((location.hash.slice(1)||'02-signals')+'.html');
+}
+</script>
+</body>
+</html>
